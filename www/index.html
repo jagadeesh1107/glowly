@@ -278,6 +278,12 @@ input.bad{border-color:#B3342F}
 .chatwrap{min-height:100%;display:flex;flex-direction:column}
 .chathead{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
 .chathead .back{padding:0 6px 0 0;font-size:24px;line-height:1}
+.back{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:4px 4px 0 8px;border-radius:50%;color:#000}
+.back svg{width:24px;height:24px;fill:none;stroke:#000;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.back:active{background:#FFDEEB}
+.chathead .back{width:38px;height:38px;margin:0 4px 0 0;padding:0}.chathead .back svg{width:24px;height:24px}
+.stick{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
+
 .cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#D6336C,#FAA2C1);color:#fff;display:grid;place-items:center;font:700 16px 'Poppins',sans-serif;flex:none}
 .chathead b{display:block;font:600 14.5px 'Poppins',sans-serif;color:#000}
 .chathead small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#444}
@@ -337,6 +343,37 @@ input.bad{border-color:#B3342F}
 .avl{margin-top:8px;display:inline-block;background:#DDF3E6;color:#000;border-radius:999px;padding:3px 10px;font:600 11.5px 'Poppins',sans-serif}
 .ff input[type=date]{width:100%;font:500 14px 'Poppins',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#000;min-height:46px;outline:none}
 .ff input[type=date]:focus{border-color:var(--maroon)}
+
+
+.av{overflow:hidden}.av svg{width:100%;height:100%;display:block}
+
+.pwrap{position:relative;width:92px;height:92px;margin:0 auto 6px;cursor:pointer}
+.pwrap .av img{width:100%;height:100%;object-fit:cover;display:block}
+.pcam{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--maroon);border:3px solid #fff;display:grid;place-items:center}
+.pcam svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.plinks{display:flex;justify-content:center;gap:16px;margin-bottom:8px}
+.plinks button{border:0;background:none;color:var(--maroon);font:500 13px 'Poppins',sans-serif;cursor:pointer;padding:4px}
+
+.tabs button.on,.tabs button.on span{color:var(--maroon)!important}
+.tabs button.on svg{stroke:var(--maroon)}
+
+.auth{padding:34px 24px 24px}
+.alogo svg{width:76px;height:76px;border-radius:20px;display:block;margin-bottom:18px;box-shadow:0 8px 22px rgba(214,51,108,.25)}
+.auth h1{font-size:26px;line-height:1.2}
+.auth .field{padding-left:0;padding-right:0}
+.auth input.bad{border-color:#B3342F}
+.echip{display:inline-block;margin-top:14px;background:#FFDEEB;color:#000;border-radius:999px;padding:7px 14px;font:500 13px 'Poppins',sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ro{background:#f7f7f8!important;color:#555!important}
+
+.otpin{letter-spacing:12px;text-align:center;font-size:24px!important;padding-left:18px!important}
+.demo{margin-top:16px;background:#FFF4E5;border:1px dashed #E8A33D;color:#000;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5}
+.demo span{letter-spacing:3px;font-size:15px;color:#D6336C}
+.ares{margin-top:14px;font-size:13px;color:#555;text-align:center}
+.ares button{background:none;border:0;color:#D6336C;font:500 13px 'Poppins',sans-serif;padding:4px 8px;cursor:pointer}
+/* ---- No bold anywhere: regular text, medium weight only for titles and buttons ---- */
+body,body *{font-weight:400!important}
+h1,h2,h3,.sec,.brand,.shead b,.chathead b,.fhead h3,.name,.ft,.price,.btn,.tabs button,.fn b,.stats b,.kpi b,.how b,.nbody b,.hbt b,.hc b,.bub.bc b,b,strong,.badge,.fchip,.flink,.back,.alab,.field label,.ff label{font-weight:500!important}
+.sec span,.ff label i,.sec span *{font-weight:400!important}
 </style>
 </head>
 <body>
@@ -403,7 +440,163 @@ const pros=[
  {id:6,name:'Kavya Rao',area:'Anna Nagar, Madurai',svc:['Bridal makeup','Photoshoot makeup'],fn:['Puberty function','Engagement','Photoshoot'],yrs:5,rating:4.7,rev:98,jobs:130,c:['#E64980','#FFA8C5'],
   bio:'Hair and makeup for family functions and shoots. Fresh-flower styling included.',
   pk:[{id:'a',n:'Puberty Function Look',d:'Makeup, jadai and flowers',p:5000},{id:'b',n:'Photoshoot Look',d:'Makeup and hair',p:6500}],
-  blocked:[4,14,15,27],reviews:[['Sowmya P.','Her jadai work is stunning.']]}
+  blocked:[4,14,15,27],reviews:[['Sowmya P.','Her jadai work is stunning.']]},
+ {id:7,name:"Rohan Mehta",area:"Andheri West, Mumbai",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Engagement", "Photoshoot"],yrs:9,rating:4.9,rev:310,jobs:420,c:["#D6336C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:9000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:5600},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1800}],
+  blocked:[4, 5, 10, 21, 26],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:8,name:"Sneha Kapoor",area:"Bandra West, Mumbai",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:10,rating:4.9,rev:356,jobs:480,c:["#E64980", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:22000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:9900},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:7300}],
+  blocked:[4, 7, 24, 35, 38],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:9,name:"Aman Verma",area:"Karol Bagh, Delhi",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Engagement"],yrs:8,rating:4.8,rev:244,jobs:330,c:["#C2255C", "#F783AC"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:8000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:5000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1600}],
+  blocked:[3, 6, 14, 28, 33],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:10,name:"Simran Kaur",area:"Lajpat Nagar, Delhi",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:9,rating:4.8,rev:268,jobs:360,c:["#D6336C", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:20000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:9000},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:6600}],
+  blocked:[5, 6, 16, 27, 36],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:11,name:"Harsha Gowda",area:"Indiranagar, Bengaluru",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Photoshoot", "College event", "Reception"],yrs:7,rating:4.8,rev:187,jobs:250,c:["#B82A5C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:8500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:5300},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1700}],
+  blocked:[4, 8, 15, 28, 37],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:12,name:"Divya Nair",area:"Koramangala, Bengaluru",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Photoshoot", "Reception"],yrs:8,rating:4.9,rev:231,jobs:310,c:["#E64980", "#FFA8C5"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:19000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:8600},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:6300}],
+  blocked:[4, 15, 26, 37, 38],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:13,name:"Faisal Khan",area:"Banjara Hills, Hyderabad",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Engagement", "Photoshoot"],yrs:8,rating:4.7,rev:203,jobs:280,c:["#D6336C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:8000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:5000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1600}],
+  blocked:[3, 9, 19, 27, 36],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:14,name:"Lakshmi Prasanna",area:"Jubilee Hills, Hyderabad",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Puberty function", "Engagement", "Photoshoot"],yrs:9,rating:4.9,rev:262,jobs:350,c:["#E64980", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:18000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:8100},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:5900}],
+  blocked:[8, 10, 20, 35, 37],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:15,name:"Subhajit Dutta",area:"Salt Lake, Kolkata",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "College event", "Photoshoot"],yrs:6,rating:4.7,rev:121,jobs:170,c:["#C2255C", "#F783AC"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:6500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:4000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1300}],
+  blocked:[7, 12, 36, 37, 38],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:16,name:"Ritika Sen",area:"Ballygunge, Kolkata",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:7,rating:4.8,rev:176,jobs:240,c:["#D6336C", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:15000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:6800},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:5000}],
+  blocked:[5, 7, 13, 24, 36],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:17,name:"Omkar Patil",area:"Kothrud, Pune",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Engagement", "College event", "Photoshoot"],yrs:6,rating:4.7,rev:134,jobs:185,c:["#B82A5C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:6000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:3700},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1200}],
+  blocked:[4, 14, 32, 35, 37],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:18,name:"Isha Deshmukh",area:"Baner, Pune",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Photoshoot", "College event"],yrs:7,rating:4.8,rev:158,jobs:215,c:["#E64980", "#FFA8C5"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:14000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:6300},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:4600}],
+  blocked:[21, 24, 28, 30, 38],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:19,name:"Vikram Rathore",area:"C-Scheme, Jaipur",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Engagement"],yrs:8,rating:4.8,rev:142,jobs:200,c:["#D6336C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:7000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:4300},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1400}],
+  blocked:[6, 12, 16, 20, 37],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:20,name:"Anjali Sharma",area:"Vaishali Nagar, Jaipur",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:8,rating:4.8,rev:167,jobs:225,c:["#E64980", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:16000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:7200},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:5300}],
+  blocked:[20, 22, 29, 32, 34],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:21,name:"Midhun Das",area:"Edappally, Kochi",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Engagement", "Photoshoot", "College event"],yrs:5,rating:4.7,rev:96,jobs:130,c:["#C2255C", "#F783AC"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:5500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:3400},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1100}],
+  blocked:[5, 8, 19, 33, 39],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:22,name:"Aswathy Menon",area:"Kakkanad, Kochi",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Photoshoot", "Reception"],yrs:7,rating:4.8,rev:148,jobs:205,c:["#D6336C", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:13000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:5800},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:4300}],
+  blocked:[10, 11, 22, 27, 32],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:23,name:"Gokul Ram",area:"Thillai Nagar, Tiruchirappalli",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Photoshoot", "College event", "Engagement"],yrs:5,rating:4.6,rev:78,jobs:105,c:["#B82A5C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:4500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:2800},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:900}],
+  blocked:[3, 5, 27, 36, 37],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:24,name:"Janani Selvam",area:"Srirangam, Tiruchirappalli",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Puberty function", "Engagement", "Wedding", "Photoshoot"],yrs:6,rating:4.7,rev:112,jobs:150,c:["#E64980", "#FFA8C5"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:9500},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:4300},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:3100}],
+  blocked:[21, 22, 23, 32, 39],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:25,name:"Dinesh Kumar",area:"Fairlands, Salem",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "College event", "Photoshoot"],yrs:4,rating:4.6,rev:64,jobs:90,c:["#D6336C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:3500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:2200},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:700}],
+  blocked:[5, 6, 18, 30, 38],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:26,name:"Revathi Mohan",area:"Hasthampatti, Salem",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Puberty function", "Engagement", "Wedding"],yrs:6,rating:4.7,rev:101,jobs:140,c:["#E64980", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:8000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:3600},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:2600}],
+  blocked:[4, 5, 20, 31, 37],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:27,name:"Ganesh Pandian",area:"Palayamkottai, Tirunelveli",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "College event", "Photoshoot"],yrs:4,rating:4.5,rev:52,jobs:75,c:["#C2255C", "#F783AC"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:3000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:1900},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:600}],
+  blocked:[2, 19, 23, 25, 29],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:28,name:"Maheswari Raj",area:"Vannarpettai, Tirunelveli",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Puberty function", "Engagement", "Photoshoot"],yrs:5,rating:4.6,rev:73,jobs:100,c:["#D6336C", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:7000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:3200},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:2300}],
+  blocked:[8, 11, 23, 30, 32],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:29,name:"Surya Prakash",area:"Perundurai Road, Erode",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Engagement", "College event"],yrs:5,rating:4.6,rev:59,jobs:82,c:["#B82A5C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:3500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:2200},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:700}],
+  blocked:[4, 9, 14, 16, 19],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:30,name:"Kalpana Devi",area:"Brough Road, Erode",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Puberty function", "Wedding", "Photoshoot"],yrs:5,rating:4.6,rev:68,jobs:95,c:["#E64980", "#FFA8C5"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:7500},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:3400},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:2500}],
+  blocked:[6, 11, 26, 29, 32],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:31,name:"Naveen Chandran",area:"Katpadi, Vellore",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "College event", "Photoshoot"],yrs:4,rating:4.5,rev:48,jobs:66,c:["#D6336C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:3200},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:2000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:600}],
+  blocked:[9, 18, 26, 28, 36],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:32,name:"Bhuvana Sekar",area:"Gandhi Nagar, Vellore",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Puberty function", "Engagement", "Wedding"],yrs:5,rating:4.6,rev:60,jobs:84,c:["#E64980", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:6800},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:3100},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:2200}],
+  blocked:[18, 23, 25, 27, 36],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:33,name:"Parth Patel",area:"Navrangpura, Ahmedabad",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Engagement", "Photoshoot"],yrs:7,rating:4.7,rev:129,jobs:175,c:["#C2255C", "#F783AC"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:6500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:4000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1300}],
+  blocked:[1, 6, 10, 12, 15],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:34,name:"Krina Shah",area:"Satellite, Ahmedabad",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:8,rating:4.8,rev:163,jobs:220,c:["#D6336C", "#FAA2C1"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:15000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:6800},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:5000}],
+  blocked:[12, 17, 19, 32, 38],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:35,name:"Ayush Srivastava",area:"Gomti Nagar, Lucknow",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Engagement"],yrs:6,rating:4.6,rev:87,jobs:120,c:["#B82A5C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:5000},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:3100},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1000}],
+  blocked:[1, 10, 24, 27, 35],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:36,name:"Nazia Rizvi",area:"Hazratganj, Lucknow",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:7,rating:4.8,rev:119,jobs:165,c:["#E64980", "#FFA8C5"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:12000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:5400},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:4000}],
+  blocked:[4, 9, 21, 33, 37],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:37,name:"Gurpreet Singh",area:"Sector 17, Chandigarh",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Photoshoot", "College event"],yrs:7,rating:4.7,rev:108,jobs:150,c:["#D6336C", "#F06595"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:6500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:4000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1300}],
+  blocked:[7, 26, 30, 31, 36],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:38,name:"Naveen Reddy",area:"MVP Colony, Visakhapatnam",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Engagement", "Photoshoot", "College event"],yrs:5,rating:4.6,rev:71,jobs:98,c:["#E64980", "#FAA2C1"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:4500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:2800},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:900}],
+  blocked:[4, 5, 13, 14, 26],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:39,name:"Padma Latha",area:"Dwaraka Nagar, Visakhapatnam",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Puberty function", "Photoshoot"],yrs:6,rating:4.7,rev:90,jobs:125,c:["#C2255C", "#F783AC"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:10000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:4500},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:3300}],
+  blocked:[8, 11, 22, 29, 39],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:40,name:"Chethan Gowda",area:"Vijayanagar, Mysuru",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Engagement", "College event", "Photoshoot"],yrs:5,rating:4.6,rev:66,jobs:92,c:["#D6336C", "#FAA2C1"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:4800},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:3000},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1000}],
+  blocked:[1, 4, 7, 10, 37],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:41,name:"Anitha Pillai",area:"Kowdiar, Thiruvananthapuram",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Puberty function", "Photoshoot"],yrs:7,rating:4.8,rev:104,jobs:145,c:["#B82A5C", "#F06595"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:11000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:5000},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:3600}],
+  blocked:[2, 5, 7, 24, 35],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:42,name:"Rajesh Iyer",area:"Thanjavur Town, Thanjavur",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Engagement", "College event"],yrs:5,rating:4.6,rev:57,jobs:80,c:["#E64980", "#FFA8C5"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:3800},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:2400},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:800}],
+  blocked:[10, 14, 17, 23, 25],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:43,name:"Bhavna Joshi",area:"Civil Lines, Nagpur",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:6,rating:4.7,rev:92,jobs:130,c:["#D6336C", "#F06595"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:9000},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:4000},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:3000}],
+  blocked:[8, 24, 31, 32, 39],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]},
+ {id:44,name:"Tanmay Gupta",area:"Vesu, Surat",svc:["Groom styling", "Hair & beard"],fn:["Wedding", "Reception", "Photoshoot"],yrs:6,rating:4.6,rev:80,jobs:112,c:["#E64980", "#FAA2C1"],
+  bio:"Grooming specialist for hair, beard and skin prep. Comes to your home or venue.",
+  pk:[{id:'a',n:"Groom Wedding Look",d:"Skin prep, hair, beard shaping, final touch-up",p:5500},{id:'b',n:"Reception Look",d:"Evening grooming and styling",p:3400},{id:'c',n:"Hair & Beard Styling",d:"Cut, shape and set",p:1100}],
+  blocked:[6, 10, 20, 30, 31],reviews:[["Rahul S.","On time and very professional. Loved the finish."]]},
+ {id:45,name:"Sakshi Jain",area:"Vijay Nagar, Indore",svc:["Bridal makeup", "Photoshoot makeup"],fn:["Wedding", "Engagement", "Reception", "Photoshoot"],yrs:6,rating:4.7,rev:95,jobs:132,c:["#C2255C", "#F783AC"],
+  bio:"Makeup and hair artist for brides and family functions. Soft glam to full HD looks.",
+  pk:[{id:'a',n:"Full Bridal Look",d:"HD/airbrush makeup, hair, saree draping",p:10500},{id:'b',n:"Engagement / Function Look",d:"Soft glam, hair and styling",p:4700},{id:'c',n:"Photoshoot Makeup",d:"Makeup and hair for the shoot",p:3500}],
+  blocked:[7, 11, 17, 22, 31],reviews:[["Meera K.","Very gentle and punctual. My makeup lasted all day."]]}
 ];
 pros.forEach(p=>p.blockedISO=new Set(p.blocked.map(o=>iso(addDays(TODAY,o+7)))));
 
@@ -465,8 +658,9 @@ function phoneMsg(P){
   return {ok:true,t:r.min===r.max?`${n} of ${r.min} digits ✓`:`${n} digits ✓`};
 }
 
-const S={f:{city:'',pr:[],date:''},sd:null,hist:[],tab:'home',view:null,fn:'All functions',q:'',bf:'All',proId:null,step:1,draft:{},cal:{y:TODAY.getFullYear(),m:TODAY.getMonth()},
-         profile:{name:'Arun Kumar',cc:'IN',phone:'',city:'Chennai',pin:'',state:'',a1:'',a2:'',a3:'',address:''},last:null};
+const ACCTS={};
+const S={auth:null,f:{city:'',pr:[],date:''},sd:null,hist:[],tab:'home',view:null,fn:'All functions',q:'',bf:'All',proId:null,step:1,draft:{},cal:{y:TODAY.getFullYear(),m:TODAY.getMonth()},
+         profile:{name:'Arun Kumar',cc:'IN',phone:'',city:'Chennai',photo:'',pin:'',state:'',a1:'',a2:'',a3:'',address:''},last:null};
 
 /* ---------- notifications ---------- */
 const NICON={
@@ -494,7 +688,7 @@ function dayGroup(t){const a=new Date(t),b=new Date();const s=x=>x.toDateString(
   if(s(a)===s(b))return 'Today';const y=new Date();y.setDate(b.getDate()-1);if(s(a)===s(y))return 'Yesterday';return 'Earlier'}
 function notesPage(){
   const list=[...S.notes].sort((a,b)=>b.t-a.t),un=unreadCount();
-  let html=`<button class="back" data-act="back">‹ Back</button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h1>Notifications</h1><p class="sub">${un?un+' unread':'You are all caught up'}</p></div>`;
+  let html=`<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h1>Notifications</h1><p class="sub">${un?un+' unread':'You are all caught up'}</p></div>`;
   if(list.length){
     html+=`<div class="nbar"><button data-act="markall" ${un?'':'disabled'}>Mark all as read</button><button data-act="clearnotes">Clear all</button></div>`;
     let last='';
@@ -651,7 +845,7 @@ function startChat(k){
 }
 function helpPage(){
   const rb=recentB();if(S.help.bid&&!rb.some(b=>b.id===S.help.bid))S.help.bid=null;
-  let h=`<button class="back" data-act="back">‹ Back</button><div class="pad" style="padding-top:2px;padding-bottom:8px"><h1>Help &amp; Support</h1><p class="sub">We're here to help with your bookings</p></div>
+  let h=`<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pad" style="padding-top:2px;padding-bottom:8px"><h1>Help &amp; Support</h1><p class="sub">We're here to help with your bookings</p></div>
   <div class="hcta"><div><b>Chat with Glowly Assistant</b><span>Instant help with cancellations, payments, reschedules and more</span></div><button class="btn" data-act="startchat">Start chat</button></div>
   <div class="sec">Which booking do you need help with?</div>`;
   h+=rb.map(b=>`<button class="hb ${S.help.bid===b.id?'on':''}" data-act="helpb" data-id="${b.id}"><span class="check"></span><span class="hbt"><b>${esc(b.fn)} with ${esc(proOf(b.proId).name)}</b><span>${nice(b.date)} · ${b.slot}</span></span>${badge(b.status)}</button>`).join('');
@@ -662,7 +856,7 @@ function helpPage(){
   return h;
 }
 function chatPage(){
-  return `<div class="chatwrap"><div class="chathead"><button class="back" data-act="back" aria-label="Back">‹</button><div class="cav">G</div><div><b>Glowly Support</b><small><i></i>Virtual assistant · replies instantly</small></div></div>
+  return `<div class="chatwrap"><div class="chathead"><button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cav">G</div><div><b>Glowly Support</b><small><i></i>Virtual assistant · replies instantly</small></div></div>
   <div id="chatlog" class="chatlog">${chatHTML()}</div>
   <form class="chatin" id="chatform" autocomplete="off"><input type="text" id="chatinp" placeholder="Type your question…" autocomplete="off"><button type="submit" class="send" aria-label="Send">➤</button></form></div>`;
 }
@@ -676,7 +870,36 @@ const ICONS={
 };
 
 /* ---------- bits ---------- */
-const av=(p,cls='')=>`<div class="av ${cls}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>`;
+const SKIN=['#F3CFAE','#E6B48C','#D39A6E','#B97B52','#9A6340'],HAIRC=['#1c1412','#2a1a14','#3a2418'];
+function portrait(p){
+  const f=/Bridal/.test(p.svc.join(' ')),i=p.id,sk=SKIN[(i*3+(f?1:0))%5],hc=HAIRC[i%3],sd=SKIN[(i*3+(f?1:0))%5];
+  const st=i%3,beard=!f&&(i%2===0||st===1),bun=f&&i%2===1;
+  const cloth=f?['#7B2D5B','#C2255C','#2F6F5E','#B8860B','#5B3A8C'][i%5]:['#F3E9DD','#DCEBF7','#E9DDF2','#E3F1E4','#F7E1D3'][i%5];
+  let s='<svg viewBox="0 0 100 100" aria-hidden="true">';
+  if(f){s+=`<ellipse cx="50" cy="54" rx="25" ry="32" fill="${hc}"/>`;if(bun)s+=`<circle cx="50" cy="19" r="9" fill="${hc}"/>`}
+  s+=`<path d="M8 104C8 80 26 70 50 70s42 10 42 34z" fill="${cloth}"/>`;
+  if(f)s+=`<path d="M30 104C34 84 44 74 50 70c6 4 16 14 20 34z" fill="#fff" opacity=".22"/>`;
+  else s+=`<path d="M42 70l8 10 8-10" fill="none" stroke="#00000022" stroke-width="2"/>`;
+  s+=`<rect x="44" y="58" width="12" height="16" rx="5" fill="${sk}"/><rect x="44" y="64" width="12" height="6" fill="#00000014"/>`;
+  s+=`<circle cx="33" cy="48" r="3.4" fill="${sk}"/><circle cx="67" cy="48" r="3.4" fill="${sk}"/>`;
+  s+=`<ellipse cx="50" cy="46" rx="17" ry="20" fill="${sk}"/>`;
+  if(f){
+    s+=`<path d="M32 46C30 21 70 21 68 46 66 36 60 29 50 29S34 36 32 46z" fill="${hc}"/>`;
+    s+=`<circle cx="50" cy="36.5" r="1.7" fill="#C0182E"/><circle cx="33.5" cy="56" r="1.8" fill="#E0A82E"/><circle cx="66.5" cy="56" r="1.8" fill="#E0A82E"/>`;
+    s+=`<g fill="#fff"><circle cx="34" cy="31" r="2.3"/><circle cx="38" cy="27.5" r="2.3"/><circle cx="43" cy="25.5" r="2.3"/><circle cx="48" cy="24.5" r="2.3"/></g><g fill="#F2B84B"><circle cx="34" cy="31" r=".8"/><circle cx="38" cy="27.5" r=".8"/><circle cx="43" cy="25.5" r=".8"/><circle cx="48" cy="24.5" r=".8"/></g>`;
+  }else{
+    if(st===0)s+=`<path d="M32 45C29 21 71 19 68 45 67 36 62 31 56 30 48 34 38 34 32 45z" fill="${hc}"/>`;
+    else if(st===1)s+=`<path d="M32 44C28 18 44 12 56 15 70 18 72 30 68 44 66 34 60 29 50 29S34 34 32 44z" fill="${hc}"/>`;
+    else s+=`<path d="M32 44C31 24 69 24 68 44 66 36 60 32 50 32S34 36 32 44z" fill="${hc}"/>`;
+    if(beard)s+=`<path d="M33 50C34 70 66 70 67 50 65 59 58 62 50 62S35 59 33 50z" fill="${hc}"/><path d="M43 55c4-2 10-2 14 0-4 2-10 2-14 0z" fill="${hc}"/>`;
+  }
+  s+=`<ellipse cx="43" cy="46" rx="2.1" ry="1.5" fill="#2b1b1b"/><ellipse cx="57" cy="46" rx="2.1" ry="1.5" fill="#2b1b1b"/>`;
+  s+=`<path d="M39 41.5q4-2.6 8 0M53 41.5q4-2.6 8 0" fill="none" stroke="${hc}" stroke-width="1.6" stroke-linecap="round"/>`;
+  s+=`<path d="M50 47v6q-2 1.5-3.5.5" fill="none" stroke="#00000030" stroke-width="1.2" stroke-linecap="round"/>`;
+  s+=beard?`<path d="M45 58q5 3 10 0" fill="none" stroke="#f3d9cc" stroke-width="1.6" stroke-linecap="round"/>`:`<path d="M44.5 56.5q5.5 4 11 0" fill="none" stroke="${f?'#C2255C':'#8a4b3a'}" stroke-width="${f?2.2:1.6}" stroke-linecap="round"/>`;
+  return s+'</svg>';
+}
+const av=(p,cls='')=>`<div class="av ${cls}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})" role="img" aria-label="${esc(p.name)}">${portrait(p)}</div>`;
 const badge=s=>({Pending:'<span class="badge b-pending">Awaiting confirmation</span>',Confirmed:'<span class="badge b-ok">Confirmed</span>',Declined:'<span class="badge b-bad">Declined</span>',Cancelled:'<span class="badge b-mute">Cancelled</span>'}[s]);
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
 const mine=()=>bookings.filter(b=>b.client===S.profile.name);
@@ -704,10 +927,10 @@ function miniCard(p){return `<div class="mini" data-act="openPro" data-id="${p.i
 function home(){
   const up=mine().filter(b=>(b.status==='Confirmed'||b.status==='Pending')&&b.date>=iso(TODAY)).sort((a,b)=>a.date<b.date?-1:1)[0];
   const first=S.profile.name.split(' ')[0];
-  return `<div class="pad" style="padding-bottom:10px"><div class="brand">Glowly</div><h1>Hi ${esc(first)},<br>look sharp for every function</h1></div>
+  return `<div class="pad" style="padding-bottom:10px"><h1>Hi ${esc(first)},<br>look sharp for every function</h1></div>
   <div class="banner"><h2>Book a groom artist</h2><p>Trusted freelance stylists who come to your home or venue.</p><button class="btn" data-act="gosearch">Find an artist</button></div>
   ${up?`<div class="sec">Your next booking</div><div class="card" data-act="tab" data-v="bookings" style="cursor:pointer"><div class="row"><div class="grow"><div class="name">${esc(up.fn)} with ${esc(proOf(up.proId).name)}</div><div class="meta">${nice(up.date)} · ${up.slot}</div></div>${badge(up.status)}</div></div>`:''}
-  <div class="fhead"><div><h3>Book for a function</h3><p class="sub" style="margin-top:2px">Choose the occasion you need styling for</p></div><button data-act="gosearch">See all ›</button></div>
+  <div class="fhead"><div><h3>Book for a function</h3></div><button data-act="gosearch">See all ›</button></div>
   <div class="fns">${FUNCS.map(f=>`<button class="fc" data-act="fnpick" data-v="${f[0]}"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${FICON[f[0]]}</svg></span><span class="ft">${f[0]}</span><span class="fd">${f[1]}</span><span class="fa">›</span></button>`).join('')}</div>
   <div class="sec">Top rated artists</div>
   <div class="hs">${[...pros].sort((a,b)=>b.rating-a.rating).slice(0,5).map(miniCard).join('')}</div>
@@ -785,7 +1008,7 @@ function search(){
 /* ---------- ARTIST PAGE + BOOKING ---------- */
 function proPage(){
   const p=proOf(S.proId);
-  return `<button class="back" data-act="back">‹ Back</button>
+  return `<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="hero" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})"></div><div class="heroav">${av(p,'lg')}</div>
   <div class="pad" style="padding-top:10px"><h2>${esc(p.name)}<span class="tick" style="width:18px;height:18px;font-size:12px">✓</span></h2><div class="meta">${esc(p.area)} · Travels to your venue</div><p class="rev" style="margin-top:10px">${esc(p.bio)}</p></div>
   <div class="stats"><div><b>${p.rating}★</b><small>${p.rev} reviews</small></div><div><b>${p.jobs}</b><small>functions</small></div><div><b>${p.yrs}</b><small>years</small></div></div>
@@ -799,7 +1022,7 @@ function proPage(){
 }
 function wizard(){
   const p=proOf(S.proId),d=S.draft,st=S.step;
-  const head=`<button class="back" data-act="stepback">‹ Back</button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h2>${['','Choose your look','Date, time & place','Review & pay advance'][st]}</h2><p class="sub">with ${esc(p.name)}</p></div><div class="steps">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  const head=`<button class="back" data-act="stepback" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h2>${['','Choose your look','Date, time & place','Review & pay advance'][st]}</h2><p class="sub">with ${esc(p.name)}</p></div><div class="steps">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
   if(st===1)return head+`<div class="sec">Packages <span style="text-transform:none;letter-spacing:0;font-weight:500">(select one or more)</span></div>`+p.pk.map(k=>`<div class="pkg ${d.pkgs.includes(k.id)?'on':''}" data-act="pickpkg" data-id="${k.id}"><div class="check"></div><div class="grow"><div class="name">${esc(k.n)}</div><div class="meta">${esc(k.d)}</div></div><div class="price">${inr(k.p)}</div></div>`).join('')
     +(d.fnLocked?`<div class="card" style="margin-top:6px"><div class="meta">Function</div><div class="name">${esc(d.fn)}</div></div>`
       :`<div class="sec" style="margin-top:8px">Which function?</div><div class="chips" style="flex-wrap:wrap;overflow:visible">${p.fn.map(e=>`<button class="chip ${d.fn===e?'on':''}" data-act="pickfn" data-v="${e}">${e}</button>`).join('')}</div>`)
@@ -851,10 +1074,11 @@ async function lookPin(pin){
 function setPinUI(){const h=$('pinhint');if(h&&S.pinmsg){h.textContent=S.pinmsg.t;h.className='phint'+(S.pinmsg.ok?'':' bad')}const i=$('ppin');if(i)i.classList.toggle('bad',!!S.pinbad)}
 function profile(){
   const P=S.profile,all=mine();
-  return `<div class="pad" style="text-align:center"><div class="av" style="width:84px;height:84px;font-size:32px;margin:0 auto 10px;background:linear-gradient(135deg,#D6336C,#FAA2C1)">${esc(P.name.split(' ').map(w=>w[0]).slice(0,2).join('')||'?')}</div><h2>${esc(P.name||'Your name')}</h2><div class="meta">${esc(P.city)}</div></div>
+  return `<div class="pad" style="text-align:center"><div class="pwrap" data-act="pickphoto" role="button" aria-label="Change profile photo"><div class="av" style="width:92px;height:92px;font-size:32px;background:linear-gradient(135deg,#D6336C,#FAA2C1)">${P.photo?`<img src="${P.photo}" alt="Your photo">`:esc(P.name.split(' ').map(w=>w[0]).slice(0,2).join('')||'?')}</div><span class="pcam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span></div><input type="file" id="pfile" accept="image/*" hidden><h2>${esc(P.name||'Your name')}</h2><div class="meta">${esc(P.city)}</div></div>
   <div class="stats"><div><b>${all.length}</b><small>Bookings</small></div><div><b>${all.filter(b=>b.status==='Confirmed').length}</b><small>Confirmed</small></div><div><b>${all.filter(b=>b.status==='Pending').length}</b><small>Pending</small></div></div>
   <div class="sec">Your details</div>
   <div class="field"><label>Full name</label><input type="text" id="pn" value="${esc(P.name)}"></div>
+  ${P.email?`<div class="field"><label>Email</label><input type="text" class="ro" value="${esc(P.email)}" readonly></div>`:''}
   <div class="field"><label>Country</label><select id="cc">${COUNTRIES.map(c=>`<option value="${c.iso}" ${P.cc===c.iso?'selected':''}>${flag(c.iso)}  ${esc(c.name)} (+${c.dial})</option>`).join('')}</select>
     <label style="margin-top:12px">Mobile number</label>
     <div class="phrow" style="margin-top:0"><div class="pfx" id="pfx">+${ccOf(P.cc).dial}</div><input type="text" id="pp" inputmode="numeric" autocomplete="tel-national" maxlength="${phoneRule(P).max}" placeholder="${ccOf(P.cc).iso==='IN'?'10-digit number':'Mobile number'}" value="${esc(P.phone)}" class="${S.perr?'bad':''}"></div>
@@ -864,16 +1088,54 @@ function profile(){
   <div class="field"><label>Address <span class="req">*</span></label>
     ${[['a1','House / Flat / Building No.','Flat, house no., building, apartment'],['a2','Road / Street / Area / Colony','Area, street, sector, village'],['a3','Landmark','E.g. near temple, opposite bus stand']].map(x=>`<div class="al"><div class="alab">${x[1]} <span class="req">*</span></div><input type="text" id="p${x[0]}" autocomplete="off" placeholder="${x[2]}" value="${esc(P[x[0]]||'')}" class="${(S.aerr||[]).includes(x[0])?'bad':''}"><div class="aerr" id="e${x[0]}">${(S.aerr||[]).includes(x[0])?'Please enter '+x[1].toLowerCase():''}</div></div>`).join('')}</div>
   <div style="padding:0 16px 14px"><button class="btn" data-act="saveprofile">Save details</button></div>
-  <div class="menu"><button data-act="opennotes">Notifications <span>${unreadCount()?`<b class="nbadge">${unreadCount()}</b>`:''}›</span></button><button data-act="soon">Payment methods <span>›</span></button><button data-act="openhelp">Help &amp; support <span>›</span></button><button data-act="soon" style="color:var(--bad)">Log out</button></div><div style="height:10px"></div>`;
+  <div class="menu"><button data-act="opennotes">Notifications <span>${unreadCount()?`<b class="nbadge">${unreadCount()}</b>`:''}›</span></button><button data-act="soon">Payment methods <span>›</span></button><button data-act="openhelp">Help &amp; support <span>›</span></button><button data-act="signout" style="color:var(--bad)">Log out</button></div><div style="height:10px"></div>`;
+}
+
+/* ---------- SIGN IN / SIGN UP ---------- */
+const AUTH_EMPTY=()=>({step:'email',email:'',name:'',cc:'IN',phone:'',city:'',err:{}});
+S.au=AUTH_EMPTY();
+const MARK='<svg viewBox="60 30 64 64" aria-hidden="true"><rect x="60" y="30" width="64" height="64" rx="16" fill="#D6336C"/><path d="M72 66 V54 L84 49 V66 Z" fill="#FFDEEB"/><rect x="70" y="66" width="16" height="14" rx="2" fill="#FFFFFF"/><rect x="98" y="44" width="6" height="22" rx="3" fill="#FAA2C1"/><rect x="97" y="64" width="8" height="8" rx="1" fill="#FFFFFF"/><ellipse cx="101" cy="78" rx="5" ry="7" fill="#FFDEEB"/></svg>';
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const aerr=k=>S.au.err[k]?`<div class="aerr">${esc(S.au.err[k])}</div>`:'';
+function resHTML(){const r=Math.ceil((S.au.rs-Date.now())/1000);return r>0?'Resend code in 0:'+String(r).padStart(2,'0'):'Didn\'t get it? <button data-act="authresend">Resend code</button>'}
+setInterval(()=>{if(!S.auth&&S.au&&S.au.step==='otp'){const e=$('ares');if(e){const h=resHTML();if(e.innerHTML!==h)e.innerHTML=h}}},1000);
+function sendOtp(){const a=S.au;a.otp=String(Math.floor(100000+Math.random()*900000));a.code='';a.exp=Date.now()+300000;a.rs=Date.now()+30000;a.tries=0;a.err={}}
+function authPage(){
+  const a=S.au;
+  if(a.step==='email')return `<div class="auth"><div class="alogo">${MARK}</div><h1>Welcome to Glowly</h1><p class="sub" style="margin-top:8px">Sign in with your email to book trusted groom and bridal artists for every function.</p>
+  <div class="field" style="padding:22px 0 0"><label>Email</label><input type="text" id="aem" inputmode="email" autocapitalize="none" autocomplete="email" placeholder="you@example.com" value="${esc(a.email)}" class="${a.err.email?'bad':''}">${aerr('email')}</div>
+  <button class="btn" style="width:100%;margin-top:18px" data-act="authnext">Continue</button></div>`;
+  if(a.step==='otp')return `<button class="back" data-act="authback" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="auth" style="padding-top:6px"><h1>Verify your email</h1><p class="sub" style="margin-top:8px">We sent a 6-digit code to</p><div class="echip" style="margin-top:8px">${esc(a.email)}</div>
+  <div class="field" style="padding:18px 0 0"><label>Enter code</label><input type="text" id="aotp" class="otpin ${a.err.otp?'bad':''}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" value="${esc(a.code)}">${aerr('otp')}</div>
+  <div class="demo">Demo mode: no real email is sent yet. Your code is <span>${a.otp}</span></div>
+  <button class="btn" style="width:100%;margin-top:18px" data-act="authverify">Verify</button>
+  <div class="ares" id="ares">${resHTML()}</div></div>`;
+  const ph=phoneRule({cc:a.cc}),pm=a.phone?phoneMsg({cc:a.cc,phone:a.phone}):null;
+  return `<button class="back" data-act="authback" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="auth" style="padding-top:6px"><h1>Create your account</h1><p class="sub" style="margin-top:8px">Just 3 details to get started.</p>
+  <div class="echip">${esc(a.email)}</div>
+  <div class="field" style="padding:16px 0 0"><label>Full name</label><input type="text" id="an" autocomplete="name" placeholder="Your name" value="${esc(a.name)}" class="${a.err.name?'bad':''}">${aerr('name')}</div>
+  <div class="field" style="padding:14px 0 0"><label>Mobile number</label>
+    <select id="acc">${COUNTRIES.map(c=>`<option value="${c.iso}" ${a.cc===c.iso?'selected':''}>${flag(c.iso)}  ${esc(c.name)} (+${c.dial})</option>`).join('')}</select>
+    <div class="phrow" style="margin-top:8px"><div class="pfx">+${ccOf(a.cc).dial}</div><input type="text" id="ap" inputmode="numeric" autocomplete="tel-national" maxlength="${ph.max}" placeholder="${ccOf(a.cc).iso==='IN'?'10-digit number':'Mobile number'}" value="${esc(a.phone)}" class="${a.err.phone?'bad':''}"></div>
+    ${a.err.phone?aerr('phone'):`<div class="phint" id="aphint">${esc(pm?pm.t:ph.hint)}</div>`}</div>
+  <div class="field" style="padding:14px 0 0"><label>City</label><div class="cityw"><input type="text" id="ac" autocomplete="off" placeholder="Start typing your city (e.g. Chennai)" value="${esc(a.city)}" class="${a.err.city?'bad':''}"><div class="sugs" id="acsug"></div></div>${aerr('city')}</div>
+  <button class="btn" style="width:100%;margin-top:20px" data-act="authfinish">Get started</button></div>`;
+}
+function authEnter(profile){
+  ACCTS[profile.email]=profile;S.profile=profile;S.auth={email:profile.email};S.au=AUTH_EMPTY();
+  S.hist=[];S.tab='home';S.view=null;S.step=1;render();$('screen').scrollTop=0;
 }
 
 /* ---------- render ---------- */
 function render(keep){
   const sc=$('screen'),top=keep?sc.scrollTop:0,flow=!!S.view;
+  if(!S.auth){$('tabs').style.display='none';sc.style.scrollBehavior='auto';sc.innerHTML=authPage();sc.scrollTop=top;sc.style.scrollBehavior='';return}
   $('tabs').style.display=flow?'none':'flex';
   $('tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t[0]]}</svg>${t[1]}</button>`).join('');
   const h=S.view==='pro'?proPage():S.view==='book'?wizard():S.view==='done'?done():S.view==='notes'?notesPage():S.view==='help'?helpPage():S.view==='chat'?chatPage():({home,search,bookings:myBookings,profile})[S.tab]();
-  const hh=(!S.view&&S.tab!=='home')?'<button class="back" data-act="gohome">‹ Back</button>'+h:h;
+  const hh=(!S.view&&S.tab!=='home')?'<button class="back" data-act="gohome" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+h:h;
   sc.style.scrollBehavior='auto';sc.innerHTML=hh;sc.scrollTop=top;sc.style.scrollBehavior='';
 }
 const snap=()=>({tab:S.tab,view:S.view,proId:S.proId,step:S.step,sc:$('screen').scrollTop});
@@ -921,6 +1183,31 @@ const ACT={
   opencat(el){startChat(el.dataset.v)},
   startchat(){startChat()},
   qr(el){const C=S.chat,m=C.msgs[C.msgs.length-1];if(!m||!m.opts)return;const o=m.opts[+el.dataset.i];if(!o)return;m.opts=null;C.msgs.push({from:'me',text:o.l});chatUpdate();run(o.k,o.a)},
+  pickphoto(){const f=$('pfile');if(f){f.value='';f.click()}},
+  rmphoto(){S.profile.photo='';render(true);toast('Photo removed')},
+  authnext(){const a=S.au,e=a.email.trim().toLowerCase();
+    if(!emailOk(e)){a.err={email:'Enter a valid email address'};render(true);return}
+    a.email=e;a.err={};
+    sendOtp();a.step='otp';render()},
+  authverify(){const a=S.au;
+    if(a.code.length<6){a.err={otp:'Enter the 6-digit code'};render(true);return}
+    if(Date.now()>a.exp){a.err={otp:'This code has expired. Please resend a new code'};render(true);return}
+    if(a.code!==a.otp){a.tries++;if(a.tries>=5){a.otp='';a.err={otp:'Too many wrong attempts. Please resend a new code'}}else a.err={otp:'Wrong code. Please try again'};a.code='';render(true);return}
+    a.err={};const e=a.email;
+    if(ACCTS[e]){const P=ACCTS[e];authEnter(P);toast('Welcome back, '+P.name.split(' ')[0]);return}
+    a.step='details';render()},
+  authresend(){if(Date.now()<S.au.rs)return;sendOtp();render();toast('A new code was sent')},
+  authback(){S.au.step='email';S.au.err={};render()},
+  pickacity(el){S.au.city=el.dataset.v;const i=$('ac');if(i)i.value=el.dataset.v;const g=$('acsug');if(g)g.innerHTML='';S.au.err.city=''},
+  authfinish(){const a=S.au,err={},name=a.name.trim(),r=phoneRule({cc:a.cc}),pm=phoneMsg({cc:a.cc,phone:a.phone});
+    if(name.length<2)err.name='Please enter your name';
+    if(!a.phone)err.phone='Please enter your mobile number';else if(!pm.ok||a.phone.length<r.min)err.phone=ccOf(a.cc).iso==='IN'?'Enter all 10 digits of your mobile number':(pm.ok?'Enter a valid mobile number':pm.t);
+    const c=CITIES.find(x=>x.c.toLowerCase()===a.city.trim().toLowerCase());
+    if(!a.city.trim())err.city='Please choose your city';else if(!c)err.city='Pick your city from the list';
+    if(Object.keys(err).length){a.err=err;render(true);return}
+    authEnter({name,cc:a.cc,phone:a.phone,city:c.c,email:a.email,photo:'',pin:'',state:'',a1:'',a2:'',a3:'',address:''});
+    toast('Welcome, '+name.split(' ')[0])},
+  signout(){if(S.auth)ACCTS[S.auth.email]=S.profile;S.auth=null;S.au=AUTH_EMPTY();S.hist=[];S.tab='home';S.view=null;render()},
   sopen(){openSheet()},
   sclose(el,e){if(el.dataset.bg&&e&&e.target!==el)return;closeSheet()},
   spick(el){$('sc').value=el.dataset.v;S.sd.city=el.dataset.v;const g=$('scs');g.style.display='none';sbUpd()},
@@ -949,20 +1236,41 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='sdate'){S.sd.date=e.target.value;sbUpd();return}if(e.target.id==='cc'){S.profile.cc=e.target.value;S.perr='';S.profile.phone=S.profile.phone.slice(0,phoneRule(S.profile).max);render(true)}});
-document.addEventListener('click',e=>{if(!e.target.closest('.cityw')){const g=$('csug');if(g)g.innerHTML='';const h=$('scs');if(h)h.style.display='none'}});
+document.addEventListener('input',e=>{
+  const id=e.target.id,v=e.target.value;if(!S.au)return;
+  if(id==='aem'){S.au.email=v;if(S.au.err.email){S.au.err.email='';e.target.classList.remove('bad');const m=e.target.parentNode.querySelector('.aerr');if(m)m.remove()}}
+  else if(id==='aotp'){const d=v.replace(/\D/g,'').slice(0,6);if(d!==v)e.target.value=d;S.au.code=d;if(S.au.err.otp){S.au.err.otp='';e.target.classList.remove('bad');const m=e.target.parentNode.querySelector('.aerr');if(m)m.remove()}}
+  else if(id==='an'){S.au.name=v;if(S.au.err.name){S.au.err.name='';e.target.classList.remove('bad');const m=e.target.parentNode.querySelector('.aerr');if(m)m.remove()}}
+  else if(id==='ap'){const r=phoneRule({cc:S.au.cc}),d=v.replace(/\D/g,'').slice(0,r.max);if(d!==v)e.target.value=d;S.au.phone=d;
+    if(S.au.err.phone){S.au.err.phone='';e.target.classList.remove('bad');render(true);const p=$('ap');if(p){p.focus();p.setSelectionRange(d.length,d.length)}}
+    else{const h=$('aphint');if(h){const m=d?phoneMsg({cc:S.au.cc,phone:d}):{ok:true,t:r.hint};h.textContent=m.t;h.className='phint'+(m.ok?'':' bad')}}}
+  else if(id==='ac'){S.au.city=v;if(S.au.err.city){S.au.err.city='';e.target.classList.remove('bad');const m=e.target.closest('.field').querySelector('.aerr');if(m)m.remove()}
+    const g=$('acsug');if(g)g.innerHTML=v.trim()?citySuggest(v).map(x=>`<button type="button" class="sug" data-act="pickacity" data-v="${esc(x.c)}"><b>${esc(x.c)}</b><span>${esc(x.s)}</span></button>`).join(''):''}
+});
+document.addEventListener('change',e=>{if(e.target.id==='acc'&&S.au){S.au.cc=e.target.value;S.au.phone=S.au.phone.slice(0,phoneRule({cc:S.au.cc}).max);S.au.err.phone='';render(true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.auth&&S.au){const id=e.target.id;if(id==='aem'){e.preventDefault();ACT.authnext()}else if(id==='aotp'){e.preventDefault();ACT.authverify()}}});
+document.addEventListener('change',e=>{
+  if(e.target.id!=='pfile')return;const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(!/^image\//.test(file.type)){toast('Please choose a photo');return}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const n=320,c=document.createElement('canvas');c.width=c.height=n;const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+    c.getContext('2d').drawImage(img,sx,sy,m,m,0,0,n,n);URL.revokeObjectURL(url);
+    S.profile.photo=c.toDataURL('image/jpeg',0.85);render(true);toast('Photo updated')};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('Could not read this photo')};img.src=url});
+document.addEventListener('click',e=>{if(!e.target.closest('.cityw')){const g=$('csug');if(g)g.innerHTML='';const h=$('scs');if(h)h.style.display='none';const q=$('acsug');if(q)q.innerHTML=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.sheet')){e.preventDefault();ACT.sapply()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='sc'){const g=$('scs');g.innerHTML=citySugs(e.target.value);g.style.display='block'}});
 document.addEventListener('focusin',e=>{if(e.target.id==='pc'){const g=$('csug');if(g&&e.target.value&&!CITIES.some(x=>x.c===e.target.value))g.innerHTML=citySugHTML(e.target.value)}});
 /* ---- native app extras: save data on the phone + Android back button ---- */
 (function(){try{const d=JSON.parse(localStorage.getItem('glowly')||'null');
-  if(d&&Array.isArray(d.bookings)){bookings.splice(0,bookings.length,...d.bookings);Object.assign(S.profile,d.profile||{});bid=d.bid||bid;if(Array.isArray(d.notes))S.notes=d.notes;nid=d.nid||nid;if(Array.isArray(d.tickets))S.tickets=d.tickets;tid=d.tid||tid}}catch(e){}})();
+  if(d&&Array.isArray(d.bookings)){bookings.splice(0,bookings.length,...d.bookings);Object.assign(S.profile,d.profile||{});S.auth=d.auth||null;Object.assign(ACCTS,d.accts||{});if(S.auth&&!ACCTS[S.auth.email])ACCTS[S.auth.email]=S.profile;bid=d.bid||bid;if(Array.isArray(d.notes))S.notes=d.notes;nid=d.nid||nid;if(Array.isArray(d.tickets))S.tickets=d.tickets;tid=d.tid||tid}}catch(e){}})();
 const _render=render;
-render=function(keep){_render(keep);try{localStorage.setItem('glowly',JSON.stringify({bookings,profile:S.profile,bid,notes:S.notes,nid,tickets:S.tickets,tid}))}catch(e){}};
+render=function(keep){_render(keep);try{localStorage.setItem('glowly',JSON.stringify({auth:S.auth,accts:ACCTS,bookings,profile:S.profile,bid,notes:S.notes,nid,tickets:S.tickets,tid}))}catch(e){}};
 try{
   const Cap=window.Capacitor;
   if(Cap&&Cap.registerPlugin){
     const App=Cap.registerPlugin('App');
-    App.addListener('backButton',()=>{ if(document.querySelector('.sov')){closeSheet();return} if(S.view||S.tab!=='home')goBack(); else App.exitApp(); });
+    App.addListener('backButton',()=>{ if(!S.auth){if(S.au.step!=='email')ACT.authback();else App.exitApp();return} if(document.querySelector('.sov')){closeSheet();return} if(S.view||S.tab!=='home')goBack(); else App.exitApp(); });
   }
 }catch(e){}
 render();
