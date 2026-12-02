@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#ffffff">
-<title>Glowly – Groom Booking App</title>
+<title>Minnu</title>
+<script src="cloud.js"></script>
 <style>
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -207,7 +208,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   .tabs{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 
-/* ---- Glowly logo palette: #D6336C primary, #FAA2C1 mid, #FFDEEB tint ---- */
+/* ---- Minnu logo palette: #D6336C primary, #FAA2C1 mid, #FFDEEB tint ---- */
 :root{--maroon:#D6336C;--maroon-d:#B82A5C;--line:#F7D0E0;--tint:#FFDEEB;--mid:#FAA2C1}
 .banner{background:linear-gradient(135deg,#D6336C,#E8588D 55%,#FAA2C1);color:#fff}
 .banner .btn{background:#fff;color:#B82A5C}
@@ -370,6 +371,15 @@ input.bad{border-color:#B3342F}
 .demo span{letter-spacing:3px;font-size:15px;color:#D6336C}
 .ares{margin-top:14px;font-size:13px;color:#555;text-align:center}
 .ares button{background:none;border:0;color:#D6336C;font:500 13px 'Poppins',sans-serif;padding:4px 8px;cursor:pointer}
+
+.sov.pv{align-items:center;justify-content:center;background:#111;flex-direction:column;padding:24px;gap:0}
+.pvbox{width:100%;max-width:320px;text-align:center;color:#fff}
+.pvbox h3{font-size:18px;margin:0 0 4px;color:#fff}
+.pvbox p{font-size:13px;color:#ddd;margin:0 0 20px}
+.pvimg{width:260px;height:260px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 24px;border:4px solid #fff;background:#FFDEEB}
+.pvbox .btn{margin-top:10px}
+.pvbox .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.pvbox .btn.bad{background:transparent;color:#ff8a8a;border-color:#ff8a8a}
 /* ---- No bold anywhere: regular text, medium weight only for titles and buttons ---- */
 body,body *{font-weight:400!important}
 h1,h2,h3,.sec,.brand,.shead b,.chathead b,.fhead h3,.name,.ft,.price,.btn,.tabs button,.fn b,.stats b,.kpi b,.how b,.nbody b,.hbt b,.hc b,.bub.bc b,b,strong,.badge,.fchip,.flink,.back,.alab,.field label,.ff label{font-weight:500!important}
@@ -673,7 +683,7 @@ const ago=ms=>Date.now()-ms*60000;
 S.notes=[
  {id:3,type:'tip',title:'Save your address',msg:'Add your usual venue address in Profile to book faster next time.',t:ago(300),read:false},
  {id:2,type:'tip',title:'Pay only an advance',msg:'You pay a 30% advance now and the balance to the artist after your function.',t:ago(2*24*60),read:true},
- {id:1,type:'ok',title:'Welcome to Glowly',msg:'Find trusted groom, bridal and function artists who come to you.',t:ago(3*24*60),read:true}
+ {id:1,type:'ok',title:'Welcome to Minnu',msg:'Find trusted groom, bridal and function artists who come to you.',t:ago(3*24*60),read:true}
 ];
 let nid=10;
 function addNote(type,title,msg,bid){S.notes.unshift({id:++nid,type,title,msg,t:Date.now(),read:false,bid})}
@@ -723,7 +733,7 @@ const ctxB=()=>bookings.find(b=>b.id===S.chat.bid);
 function refundFor(b){const adv=Math.round(total(b)*ADVANCE);if(b.status==='Confirmed'){const hrs=(new Date(b.date+'T00:00:00')-Date.now())/36e5;return hrs>=POLICY_HRS?adv:0}return adv}
 function cancelBooking(id){
   const b=bookings.find(x=>x.id===id);if(!b)return;
-  b.refund=refundFor(b);b.status='Cancelled';
+  b.refund=refundFor(b);b.status='Cancelled';if(b.cid)DB.patch('bookings/'+b.cid,{status:'Cancelled'}).catch(()=>{});
   addNote('cancel','Booking cancelled',`You cancelled your ${b.fn} with ${proOf(b.proId).name}. ${b.refund?`A refund of ${inr(b.refund)} is on its way.`:'No refund applies as it was inside the 48-hour window.'}`,b.id);
 }
 /* --- chat engine --- */
@@ -783,7 +793,7 @@ const FLOW={
  menu(){say('What can I help you with?',MAIN())},
  setb(a){S.chat.bid=a.id;S.help.bid=a.id;say(null,null,a.id);FLOW[a.next]()},
  keep(){say('No problem. Your booking stays as it is.',MORE)},
- end(){say('Thanks for chatting with Glowly Support. Have a great day!')},
+ end(){say('Thanks for chatting with Minnu Support. Have a great day!')},
  fallback(){say("I'm not sure I understood that. Here is what I can help with:",MAIN())},
  /* cancellation */
  cancel(){withB('cancel',b=>{
@@ -838,7 +848,7 @@ const FLOW={
 };
 function startChat(k){
   push();S.view='chat';S.chat={msgs:[],q:[],busy:false,bid:S.help.bid||null,await:null};render();
-  say(`Hi ${S.profile.name.split(' ')[0]}! I'm the Glowly virtual assistant.`);
+  say(`Hi ${S.profile.name.split(' ')[0]}! I'm the Minnu virtual assistant.`);
   const b=ctxB();if(b)say(null,null,b.id);
   if(k){const c=HCATS.find(x=>x[0]===k);S.chat.q.push({me:true,text:c?c[1]:k});pump();run(k)}
   else say('What can I help you with today?',MAIN());
@@ -846,7 +856,7 @@ function startChat(k){
 function helpPage(){
   const rb=recentB();if(S.help.bid&&!rb.some(b=>b.id===S.help.bid))S.help.bid=null;
   let h=`<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pad" style="padding-top:2px;padding-bottom:8px"><h1>Help &amp; Support</h1><p class="sub">We're here to help with your bookings</p></div>
-  <div class="hcta"><div><b>Chat with Glowly Assistant</b><span>Instant help with cancellations, payments, reschedules and more</span></div><button class="btn" data-act="startchat">Start chat</button></div>
+  <div class="hcta"><div><b>Chat with Minnu Assistant</b><span>Instant help with cancellations, payments, reschedules and more</span></div><button class="btn" data-act="startchat">Start chat</button></div>
   <div class="sec">Which booking do you need help with?</div>`;
   h+=rb.map(b=>`<button class="hb ${S.help.bid===b.id?'on':''}" data-act="helpb" data-id="${b.id}"><span class="check"></span><span class="hbt"><b>${esc(b.fn)} with ${esc(proOf(b.proId).name)}</b><span>${nice(b.date)} · ${b.slot}</span></span>${badge(b.status)}</button>`).join('');
   h+=`<button class="hb ${S.help.bid?'':'on'}" data-act="helpb" data-id="0"><span class="check"></span><span class="hbt"><b>Not about a booking</b><span>General question</span></span></button>`;
@@ -856,7 +866,7 @@ function helpPage(){
   return h;
 }
 function chatPage(){
-  return `<div class="chatwrap"><div class="chathead"><button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cav">G</div><div><b>Glowly Support</b><small><i></i>Virtual assistant · replies instantly</small></div></div>
+  return `<div class="chatwrap"><div class="chathead"><button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cav">G</div><div><b>Minnu Support</b><small><i></i>Virtual assistant · replies instantly</small></div></div>
   <div id="chatlog" class="chatlog">${chatHTML()}</div>
   <form class="chatin" id="chatform" autocomplete="off"><input type="text" id="chatinp" placeholder="Type your question…" autocomplete="off"><button type="submit" class="send" aria-label="Send">➤</button></form></div>`;
 }
@@ -899,8 +909,8 @@ function portrait(p){
   s+=beard?`<path d="M45 58q5 3 10 0" fill="none" stroke="#f3d9cc" stroke-width="1.6" stroke-linecap="round"/>`:`<path d="M44.5 56.5q5.5 4 11 0" fill="none" stroke="${f?'#C2255C':'#8a4b3a'}" stroke-width="${f?2.2:1.6}" stroke-linecap="round"/>`;
   return s+'</svg>';
 }
-const av=(p,cls='')=>`<div class="av ${cls}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})" role="img" aria-label="${esc(p.name)}">${portrait(p)}</div>`;
-const badge=s=>({Pending:'<span class="badge b-pending">Awaiting confirmation</span>',Confirmed:'<span class="badge b-ok">Confirmed</span>',Declined:'<span class="badge b-bad">Declined</span>',Cancelled:'<span class="badge b-mute">Cancelled</span>'}[s]);
+const av=(p,cls='')=>`<div class="av ${cls}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})" role="img" aria-label="${esc(p.name)}">${p.photo?`<img src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:portrait(p)}</div>`;
+const badge=s=>({Pending:'<span class="badge b-pending">Awaiting confirmation</span>',Confirmed:'<span class="badge b-ok">Confirmed</span>',Declined:'<span class="badge b-bad">Declined</span>',Completed:'<span class="badge b-ok">Completed</span>',Cancelled:'<span class="badge b-mute">Cancelled</span>'}[s]);
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
 const mine=()=>bookings.filter(b=>b.client===S.profile.name);
 
@@ -923,7 +933,7 @@ function calendar(p){
 }
 
 /* ---------- HOME ---------- */
-function miniCard(p){return `<div class="mini" data-act="openPro" data-id="${p.id}">${av(p)}<div class="name" style="font-size:14px">${esc(p.name)}</div><div class="meta">${esc(p.area.split(',')[1]||p.area)}</div><div class="meta"><span class="star">★</span> ${p.rating} · from ${inr(Math.min(...p.pk.map(k=>k.p)))}</div></div>`}
+function miniCard(p){return `<div class="mini" data-act="openPro" data-id="${p.id}">${av(p)}<div class="name" style="font-size:14px">${esc(p.name)}</div><div class="meta">${esc(p.area.split(',')[1]||p.area)}</div><div class="meta"><span class="star">★</span> ${p.rating||'New'} · from ${inr(Math.min(...p.pk.map(k=>k.p)))}</div></div>`}
 function home(){
   const up=mine().filter(b=>(b.status==='Confirmed'||b.status==='Pending')&&b.date>=iso(TODAY)).sort((a,b)=>a.date<b.date?-1:1)[0];
   const first=S.profile.name.split(' ')[0];
@@ -933,7 +943,7 @@ function home(){
   <div class="fhead"><div><h3>Book for a function</h3></div><button data-act="gosearch">See all ›</button></div>
   <div class="fns">${FUNCS.map(f=>`<button class="fc" data-act="fnpick" data-v="${f[0]}"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${FICON[f[0]]}</svg></span><span class="ft">${f[0]}</span><span class="fd">${f[1]}</span><span class="fa">›</span></button>`).join('')}</div>
   <div class="sec">Top rated artists</div>
-  <div class="hs">${[...pros].sort((a,b)=>b.rating-a.rating).slice(0,5).map(miniCard).join('')}</div>
+  <div class="hs">${pros.filter(p=>!p.hidden).sort((a,b)=>b.rating-a.rating).slice(0,5).map(miniCard).join('')}</div>
   <div class="sec">How it works</div>
   <div class="how"><div><b>1</b>Pick your function</div><div><b>2</b>Choose artist, date and time</div><div><b>3</b>Pay advance and relax</div></div>`;
 }
@@ -943,7 +953,7 @@ const PQ=[['Up to ₹3,000',0,3000],['₹3,000 – ₹5,000',3000,5000],['₹5,0
 const inrn=n=>'₹'+Number(n).toLocaleString('en-IN');
 const priceTxt=f=>(f.pr||[]).slice().sort((x,y)=>x-y).map(i=>PQ[i][0]).join(', ');
 const cityOf=p=>p.area.split(',').pop().trim();
-const artistCities=()=>[...new Set(pros.map(cityOf))].sort();
+const artistCities=()=>[...new Set(pros.filter(p=>!p.hidden).map(cityOf))].sort();
 const startPrice=p=>Math.min(...p.pk.map(k=>k.p));
 const shortDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const activeF=()=>(S.f.city?1:0)+((S.f.pr.length)?1:0)+(S.f.date?1:0);
@@ -951,11 +961,11 @@ function proCard(p){
   return `<div class="card" data-act="openPro" data-id="${p.id}" style="cursor:pointer"><div class="row">${av(p)}<div class="grow"><div class="name">${esc(p.name)}<span class="tick">✓</span></div><div class="meta">${esc(p.area)} · ${p.yrs} yrs</div><div class="meta">${p.svc.join(' · ')}</div></div></div>
   <div class="meta" style="margin-top:8px">Functions: ${p.fn.join(', ')}</div>
   ${S.f.date?`<div class="avl">✓ Available on ${shortDate(S.f.date)}</div>`:''}
-  <div class="row" style="margin-top:8px;justify-content:space-between"><span class="meta"><span class="star">★</span> <b style="color:var(--ink)">${p.rating}</b> (${p.rev})</span><span class="price">from ${inr(startPrice(p))}</span></div></div>`;
+  <div class="row" style="margin-top:8px;justify-content:space-between"><span class="meta"><span class="star">★</span> <b style="color:var(--ink)">${p.rating||'New'}</b>${p.rating?` (${p.rev})`:''}</span><span class="price">from ${inr(startPrice(p))}</span></div></div>`;
 }
 function matchL(q,f){
   q=(q||'').trim().toLowerCase();const c=(f.city||'').trim().toLowerCase();
-  return pros.filter(p=>(S.fn==='All functions'||p.fn.includes(S.fn))
+  return pros.filter(p=>!p.hidden&&(S.fn==='All functions'||p.fn.includes(S.fn))
     &&(!q||(p.name+' '+p.area+' '+p.svc.join(' ')).toLowerCase().includes(q))
     &&(!c||cityOf(p).toLowerCase().includes(c))
     &&(!f.pr.length||f.pr.some(i=>startPrice(p)>=PQ[i][1]&&startPrice(p)<=PQ[i][2]))
@@ -995,6 +1005,10 @@ function citySugs(v){
   if(!l.length)return '<div class="sug" style="color:#777">No city found</div>';
   return l.map(x=>`<button type="button" class="sug" data-act="spick" data-v="${esc(x.c)}"><b>${esc(x.c)}</b><span>${esc(x.s)}</span></button>`).join('');
 }
+function showPv(src,pending){closeSheet();const ph=document.querySelector('.phone');
+  ph.insertAdjacentHTML('beforeend',`<div class="sov pv"><div class="pvbox"><h3>${pending?'Preview':'Profile photo'}</h3><p>${pending?'This is how your photo will look.':esc(S.profile.name||'')}</p><img class="pvimg" src="${src}" alt="Photo preview">
+  ${pending?`<button class="btn" data-act="usephoto">Use this photo</button><button class="btn ghost" data-act="pickphoto">Choose another</button><button class="btn ghost" data-act="pvclose">Cancel</button>`
+  :`<button class="btn" data-act="pickphoto">Change photo</button><button class="btn bad" data-act="rmphoto">Remove photo</button><button class="btn ghost" data-act="pvclose">Close</button>`}</div></div>`)}
 function openSheet(){S.sd={q:S.q,city:S.f.city,date:S.f.date,pr:S.f.pr.slice()};closeSheet();const ph=document.querySelector('.phone');ph.insertAdjacentHTML('beforeend',sheetHTML())}
 function closeSheet(){const o=document.querySelector('.sov');if(o)o.remove()}
 function search(){
@@ -1011,7 +1025,7 @@ function proPage(){
   return `<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="hero" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})"></div><div class="heroav">${av(p,'lg')}</div>
   <div class="pad" style="padding-top:10px"><h2>${esc(p.name)}<span class="tick" style="width:18px;height:18px;font-size:12px">✓</span></h2><div class="meta">${esc(p.area)} · Travels to your venue</div><p class="rev" style="margin-top:10px">${esc(p.bio)}</p></div>
-  <div class="stats"><div><b>${p.rating}★</b><small>${p.rev} reviews</small></div><div><b>${p.jobs}</b><small>functions</small></div><div><b>${p.yrs}</b><small>years</small></div></div>
+  <div class="stats"><div><b>${p.rating?p.rating+'★':'New'}</b><small>${p.rev} reviews</small></div><div><b>${p.jobs}</b><small>functions</small></div><div><b>${p.yrs}</b><small>years</small></div></div>
   <div class="sec">Packages</div>
   ${p.pk.map(k=>`<div class="card" style="margin-bottom:10px"><div class="row"><div class="grow"><div class="name">${esc(k.n)}</div><div class="meta">${esc(k.d)}</div></div><div class="price">${inr(k.p)}</div></div></div>`).join('')}
   <div class="sec" style="margin-top:6px">Portfolio <span style="text-transform:none;letter-spacing:0;font-weight:500">(sample tiles; artists upload real photos)</span></div>
@@ -1039,7 +1053,7 @@ function wizard(){
    <div class="note">Pay a ${Math.round(ADVANCE*100)}% advance (<b>${inr(adv)}</b>) now to send your request. The balance is paid to the artist after the function. <b>Demo only: no real payment is taken.</b></div>
    <div class="stick"><button class="btn" data-act="confirm">Pay ${inr(adv)} &amp; send request</button></div>`;
 }
-function done(){const b=S.last,p=proOf(b.proId);return `<div class="done"><div class="ring">✓</div><h2>Request sent!</h2><p class="sub" style="margin:10px 0 22px">${esc(p.name)} will confirm your ${esc(b.fn)} on <b>${nice(b.date)}</b>.</p><button class="btn" data-act="gobookings">View my bookings</button></div>`}
+function done(){const b=S.last,p=proOf(b.proId);return `<div class="done"><div class="ring">✓</div>${b.status==='Confirmed'?`<h2>Booking confirmed!</h2><p class="sub" style="margin:10px 0 22px">${esc(p.name)} is booked for your ${esc(b.fn)} on <b>${nice(b.date)}</b> at ${esc(b.slot)}.</p>`:`<h2>Request sent!</h2><p class="sub" style="margin:10px 0 22px">${esc(p.name)} will confirm your ${esc(b.fn)} on <b>${nice(b.date)}</b>.</p>`}<button class="btn" data-act="gobookings">View my bookings</button></div>`}
 
 /* ---------- MY BOOKINGS ---------- */
 function myBookings(){
@@ -1051,7 +1065,7 @@ function myBookings(){
    <div class="meta">${esc(b.fn)} · <b style="color:var(--ink)">${nice(b.date)}</b> · ${b.slot}</div>
    <div class="meta">${b.place==='Studio'?'At the artist’s studio':'📍 '+esc(b.address||'Venue to be shared')}</div>
    <div class="row" style="margin-top:10px;justify-content:space-between"><span class="price">${inr(total(b))}</span>
-   ${b.status==='Pending'?`<span class="row" style="gap:6px"><button class="btn bad sm" data-act="cancel" data-id="${b.id}">Cancel</button><button class="btn ghost sm" data-act="simreply" data-id="${b.id}">Demo: artist accepts</button></span>`:''}</div><div class="hl"><button data-act="bhelp" data-id="${b.id}">Need help with this booking ›</button></div></div>`}).join('')
+   ${b.status==='Pending'||(b.cid&&b.status==='Confirmed')?`<span class="row" style="gap:6px"><button class="btn bad sm" data-act="cancel" data-id="${b.id}">Cancel</button>${b.cid?'':`<button class="btn ghost sm" data-act="simreply" data-id="${b.id}">Demo: artist accepts</button>`}</span>`:''}</div><div class="hl"><button data-act="bhelp" data-id="${b.id}">Need help with this booking ›</button></div></div>`}).join('')
   :`<div class="empty">${all.length?'No bookings in this filter.':'No bookings yet.<br>Pick a function on Home to get started.'}</div>`);
 }
 
@@ -1074,7 +1088,7 @@ async function lookPin(pin){
 function setPinUI(){const h=$('pinhint');if(h&&S.pinmsg){h.textContent=S.pinmsg.t;h.className='phint'+(S.pinmsg.ok?'':' bad')}const i=$('ppin');if(i)i.classList.toggle('bad',!!S.pinbad)}
 function profile(){
   const P=S.profile,all=mine();
-  return `<div class="pad" style="text-align:center"><div class="pwrap" data-act="pickphoto" role="button" aria-label="Change profile photo"><div class="av" style="width:92px;height:92px;font-size:32px;background:linear-gradient(135deg,#D6336C,#FAA2C1)">${P.photo?`<img src="${P.photo}" alt="Your photo">`:esc(P.name.split(' ').map(w=>w[0]).slice(0,2).join('')||'?')}</div><span class="pcam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span></div><input type="file" id="pfile" accept="image/*" hidden><h2>${esc(P.name||'Your name')}</h2><div class="meta">${esc(P.city)}</div></div>
+  return `<div class="pad" style="text-align:center"><div class="pwrap" data-act="viewphoto" role="button" aria-label="View profile photo"><div class="av" style="width:92px;height:92px;font-size:32px;background:linear-gradient(135deg,#D6336C,#FAA2C1)">${P.photo?`<img src="${P.photo}" alt="Your photo">`:esc(P.name.split(' ').map(w=>w[0]).slice(0,2).join('')||'?')}</div><span class="pcam" data-act="pickphoto" aria-label="Change photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span></div><input type="file" id="pfile" accept="image/*" hidden><h2>${esc(P.name||'Your name')}</h2><div class="meta">${esc(P.city)}</div></div>
   <div class="stats"><div><b>${all.length}</b><small>Bookings</small></div><div><b>${all.filter(b=>b.status==='Confirmed').length}</b><small>Confirmed</small></div><div><b>${all.filter(b=>b.status==='Pending').length}</b><small>Pending</small></div></div>
   <div class="sec">Your details</div>
   <div class="field"><label>Full name</label><input type="text" id="pn" value="${esc(P.name)}"></div>
@@ -1088,8 +1102,60 @@ function profile(){
   <div class="field"><label>Address <span class="req">*</span></label>
     ${[['a1','House / Flat / Building No.','Flat, house no., building, apartment'],['a2','Road / Street / Area / Colony','Area, street, sector, village'],['a3','Landmark','E.g. near temple, opposite bus stand']].map(x=>`<div class="al"><div class="alab">${x[1]} <span class="req">*</span></div><input type="text" id="p${x[0]}" autocomplete="off" placeholder="${x[2]}" value="${esc(P[x[0]]||'')}" class="${(S.aerr||[]).includes(x[0])?'bad':''}"><div class="aerr" id="e${x[0]}">${(S.aerr||[]).includes(x[0])?'Please enter '+x[1].toLowerCase():''}</div></div>`).join('')}</div>
   <div style="padding:0 16px 14px"><button class="btn" data-act="saveprofile">Save details</button></div>
-  <div class="menu"><button data-act="opennotes">Notifications <span>${unreadCount()?`<b class="nbadge">${unreadCount()}</b>`:''}›</span></button><button data-act="soon">Payment methods <span>›</span></button><button data-act="openhelp">Help &amp; support <span>›</span></button><button data-act="signout" style="color:var(--bad)">Log out</button></div><div style="height:10px"></div>`;
+  <div class="menu"><button data-act="opennotes">Notifications <span>${unreadCount()?`<b class="nbadge">${unreadCount()}</b>`:''}›</span></button><button data-act="soon">Payment methods <span>›</span></button><button data-act="openhelp">Help &amp; support <span>›</span></button><button data-act="signout" style="color:var(--bad)">Log out</button></div>
+  ${cloudLine()}<div style="height:10px"></div>`;
 }
+
+
+/* ---------- CLOUD LINK (shared with the Minnu Artist app) ---------- */
+const COMM=0.10;
+const DBURL=String(window.GLOWLY_DB||'').replace(/\/+$/,'');
+const DB=(()=>{
+  const L=()=>{try{return JSON.parse(localStorage.getItem('glowly_db')||'{}')}catch(e){return{}}};
+  const parts=p=>p.split('/').filter(Boolean);
+  const lget=p=>{let n=L();for(const k of parts(p)){if(n==null||typeof n!=='object')return null;n=n[k]}return n==null?null:n};
+  const lset=(p,v,merge)=>{const t=L(),ks=parts(p);let n=t;ks.slice(0,-1).forEach(k=>{if(n[k]==null||typeof n[k]!=='object')n[k]={};n=n[k]});const k=ks[ks.length-1];
+    if(merge&&n[k]&&typeof n[k]==='object')Object.assign(n[k],v);else n[k]=v;localStorage.setItem('glowly_db',JSON.stringify(t))};
+  async function net(p,method,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+    try{const r=await fetch(`${DBURL}/${p}.json`,{method,signal:c.signal,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error('db '+r.status);return await r.json()}finally{clearTimeout(t)}}
+  return{live:!!DBURL,
+    get:async p=>DBURL?net(p,'GET'):lget(p),
+    put:async(p,v)=>DBURL?net(p,'PUT',v):lset(p,v,false),
+    patch:async(p,v)=>DBURL?net(p,'PATCH',v):lset(p,v,true)};
+})();
+const hkey=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const emailKey=e=>String(e||'').toLowerCase().replace(/[^a-z0-9]/g,'_');
+function cloudPro(k,a){
+  const id=1000+hkey(k)%900000,p={id,ck:k,cloud:true,name:a.name,area:a.area||a.city||'',svc:a.svc&&a.svc.length?a.svc:['Makeup artist'],fn:a.fn&&a.fn.length?a.fn:['Wedding'],
+    yrs:+a.yrs||0,rating:0,rev:0,jobs:0,c:['#D6336C','#F06595'],bio:a.bio||'',pk:(a.pk||[]).filter(x=>x&&x.n&&+x.p>0).map((x,i)=>({id:String.fromCharCode(97+i),n:x.n,d:x.d||'',p:+x.p})),blocked:[],reviews:[],photo:a.photo||'',hidden:a.active===false};
+  p.blockedISO=new Set();return p}
+let cloudSig='',cloudBusy=false,cloudOk=null;
+const cloudLine=()=>`<div class="meta" style="text-align:center;margin:14px 16px 26px">Minnu cloud: ${!DB.live?'not set up on this phone':cloudOk===null?'checking…':cloudOk?'connected':'cannot connect, check internet'}</div>`;
+function cloudPostBooking(b){const p=proOf(b.proId);if(!p||!p.cloud||!b.cid)return Promise.resolve();const pk=pkgsOf(b),P=S.profile;
+  return DB.put('bookings/'+b.cid,{cid:b.cid,ak:p.ck,artist:p.name,client:P.name,phone:'+'+ccOf(P.cc).dial+' '+P.phone,email:P.email||'',fn:b.fn,date:b.date,slot:b.slot,place:b.place,address:b.address||'',notes:b.notes||'',
+    pkgs:pk.map(k=>({n:k.n,p:k.p})),total:total(b),advance:Math.round(total(b)*ADVANCE),commission:Math.round(pk.reduce((t,k)=>t+k.p,0)*COMM),status:b.status,t:Date.now()}).then(()=>{b.cposted=true})}
+async function cloudSync(){
+  if(cloudBusy||!S.auth)return;cloudBusy=true;let changed=false;
+  try{
+    const a=await DB.get('artists')||{};if(cloudOk!==true){cloudOk=true;changed=true}
+    const list=Object.entries(a).filter(([k,v])=>v&&v.name&&v.pk).map(([k,v])=>cloudPro(k,v));
+    const sig=JSON.stringify(list.map(p=>[p.ck,p.name,p.area,p.pk,p.svc,p.fn,p.yrs,p.bio,p.hidden,p.photo.length]));
+    if(sig!==cloudSig){cloudSig=sig;const seen=new Set(list.map(p=>p.ck));
+      list.forEach(n=>{const i=pros.findIndex(x=>x.ck===n.ck);if(i>=0)pros[i]=n;else pros.push(n)});
+      pros.forEach(p=>{if(p.cloud&&!seen.has(p.ck))p.hidden=true});changed=true}
+    for(const b of bookings.filter(x=>x.cid&&!x.cposted&&x.client===S.profile.name)){try{await cloudPostBooking(b)}catch(e){}}
+    for(const b of mine().filter(x=>x.cid&&x.cposted&&(x.status==='Pending'||x.status==='Confirmed'))){
+      const st=await DB.get('bookings/'+b.cid+'/status');
+      if(st&&st!==b.status&&['Confirmed','Declined','Completed'].includes(st)){const n=proOf(b.proId)?proOf(b.proId).name:'The artist';b.status=st;changed=true;
+        if(st==='Confirmed'){addNote('ok','Booking confirmed',`${n} confirmed your ${b.fn} on ${nice(b.date)} at ${b.slot}.`,b.id);toast(n+' confirmed your booking!')}
+        else if(st==='Declined'){addNote('cancel','Booking declined',`${n} is not available for your ${b.fn} on ${nice(b.date)}. Please choose another artist.`,b.id);toast(n+' could not take this booking')}
+        else addNote('ok','Function completed',`Your ${b.fn} with ${n} is marked completed. Thank you for using Minnu!`,b.id)}}
+  }catch(e){if(cloudOk!==false){cloudOk=false;changed=true}}
+  cloudBusy=false;
+  if(changed){if(S.view&&(S.view==='pro'||S.view==='book')&&!proOf(S.proId)){S.view=null}
+    const el=document.activeElement;if(!document.querySelector('.sov')&&!(el&&/INPUT|TEXTAREA|SELECT/.test(el.tagName)))render(true)}
+}
+setInterval(cloudSync,8000);setTimeout(cloudSync,600);
 
 /* ---------- SIGN IN / SIGN UP ---------- */
 const AUTH_EMPTY=()=>({step:'email',email:'',name:'',cc:'IN',phone:'',city:'',err:{}});
@@ -1102,7 +1168,7 @@ setInterval(()=>{if(!S.auth&&S.au&&S.au.step==='otp'){const e=$('ares');if(e){co
 function sendOtp(){const a=S.au;a.otp=String(Math.floor(100000+Math.random()*900000));a.code='';a.exp=Date.now()+300000;a.rs=Date.now()+30000;a.tries=0;a.err={}}
 function authPage(){
   const a=S.au;
-  if(a.step==='email')return `<div class="auth"><div class="alogo">${MARK}</div><h1>Welcome to Glowly</h1><p class="sub" style="margin-top:8px">Sign in with your email to book trusted groom and bridal artists for every function.</p>
+  if(a.step==='email')return `<div class="auth"><div class="alogo">${MARK}</div><h1>Welcome to Minnu</h1><p class="sub" style="margin-top:8px">Sign in with your email to book trusted groom and bridal artists for every function.</p>
   <div class="field" style="padding:22px 0 0"><label>Email</label><input type="text" id="aem" inputmode="email" autocapitalize="none" autocomplete="email" placeholder="you@example.com" value="${esc(a.email)}" class="${a.err.email?'bad':''}">${aerr('email')}</div>
   <button class="btn" style="width:100%;margin-top:18px" data-act="authnext">Continue</button></div>`;
   if(a.step==='otp')return `<button class="back" data-act="authback" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1160,7 +1226,7 @@ const ACT={
   pickplace(el){S.draft.place=el.dataset.v;render(true)},
   calprev(){const n=new Date(S.cal.y,S.cal.m-1,1);if(n<new Date(TODAY.getFullYear(),TODAY.getMonth(),1))return;S.cal={y:n.getFullYear(),m:n.getMonth()};render(true)},
   calnext(){const n=new Date(S.cal.y,S.cal.m+1,1);S.cal={y:n.getFullYear(),m:n.getMonth()};render(true)},
-  confirm(){const d=S.draft;bookings.push({id:++bid,proId:S.proId,pkgIds:d.pkgs.slice(),client:S.profile.name,fn:d.fn,date:d.date,slot:d.slot,place:d.place,address:d.address||'',notes:d.notes||'',status:'Pending'});S.last=bookings[bookings.length-1];addNote('sent','Request sent',`${proOf(S.proId).name} will confirm your ${d.fn} on ${nice(d.date)}.`,S.last.id);S.view='done';render()},
+  confirm(){const d=S.draft;bookings.push({id:++bid,proId:S.proId,pkgIds:d.pkgs.slice(),client:S.profile.name,fn:d.fn,date:d.date,slot:d.slot,place:d.place,address:d.address||'',notes:d.notes||'',status:'Pending'});S.last=bookings[bookings.length-1];if(proOf(S.proId).cloud){S.last.status='Confirmed';S.last.cid='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);cloudPostBooking(S.last).catch(()=>{});addNote('ok','Booking confirmed',`${proOf(S.proId).name} is booked for your ${d.fn} on ${nice(d.date)} at ${d.slot}.`,S.last.id)}else addNote('sent','Request sent',`${proOf(S.proId).name} will confirm your ${d.fn} on ${nice(d.date)}.`,S.last.id);S.view='done';render()},
   gobookings(){S.hist=[{tab:'home',view:null,proId:null,step:1}];S.view=null;S.tab='bookings';S.bf='All';render()},
   cancel(el){cancelBooking(+el.dataset.id);toast('Booking cancelled');render(true)},
   simreply(el){const b=bookings.find(x=>x.id==el.dataset.id);b.status='Confirmed';addNote('ok','Booking confirmed',`${proOf(b.proId).name} confirmed your ${b.fn} on ${nice(b.date)} at ${b.slot}.`,b.id);toast(proOf(b.proId).name+' confirmed your booking!');render(true)},
@@ -1183,8 +1249,11 @@ const ACT={
   opencat(el){startChat(el.dataset.v)},
   startchat(){startChat()},
   qr(el){const C=S.chat,m=C.msgs[C.msgs.length-1];if(!m||!m.opts)return;const o=m.opts[+el.dataset.i];if(!o)return;m.opts=null;C.msgs.push({from:'me',text:o.l});chatUpdate();run(o.k,o.a)},
+  viewphoto(){if(S.profile.photo)showPv(S.profile.photo,false);else ACT.pickphoto()},
+  usephoto(){if(S.pend){S.profile.photo=S.pend;S.pend=null}closeSheet();render(true);toast('Profile photo updated')},
+  pvclose(){S.pend=null;closeSheet()},
   pickphoto(){const f=$('pfile');if(f){f.value='';f.click()}},
-  rmphoto(){S.profile.photo='';render(true);toast('Photo removed')},
+  rmphoto(){S.profile.photo='';S.pend=null;closeSheet();render(true);toast('Photo removed')},
   authnext(){const a=S.au,e=a.email.trim().toLowerCase();
     if(!emailOk(e)){a.err={email:'Enter a valid email address'};render(true);return}
     a.email=e;a.err={};
@@ -1255,7 +1324,7 @@ document.addEventListener('change',e=>{
   const url=URL.createObjectURL(file),img=new Image();
   img.onload=()=>{const n=320,c=document.createElement('canvas');c.width=c.height=n;const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
     c.getContext('2d').drawImage(img,sx,sy,m,m,0,0,n,n);URL.revokeObjectURL(url);
-    S.profile.photo=c.toDataURL('image/jpeg',0.85);render(true);toast('Photo updated')};
+    S.pend=c.toDataURL('image/jpeg',0.85);showPv(S.pend,true)};
   img.onerror=()=>{URL.revokeObjectURL(url);toast('Could not read this photo')};img.src=url});
 document.addEventListener('click',e=>{if(!e.target.closest('.cityw')){const g=$('csug');if(g)g.innerHTML='';const h=$('scs');if(h)h.style.display='none';const q=$('acsug');if(q)q.innerHTML=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.sheet')){e.preventDefault();ACT.sapply()}});
@@ -1263,9 +1332,9 @@ document.addEventListener('focusin',e=>{if(e.target.id==='sc'){const g=$('scs');
 document.addEventListener('focusin',e=>{if(e.target.id==='pc'){const g=$('csug');if(g&&e.target.value&&!CITIES.some(x=>x.c===e.target.value))g.innerHTML=citySugHTML(e.target.value)}});
 /* ---- native app extras: save data on the phone + Android back button ---- */
 (function(){try{const d=JSON.parse(localStorage.getItem('glowly')||'null');
-  if(d&&Array.isArray(d.bookings)){bookings.splice(0,bookings.length,...d.bookings);Object.assign(S.profile,d.profile||{});S.auth=d.auth||null;Object.assign(ACCTS,d.accts||{});if(S.auth&&!ACCTS[S.auth.email])ACCTS[S.auth.email]=S.profile;bid=d.bid||bid;if(Array.isArray(d.notes))S.notes=d.notes;nid=d.nid||nid;if(Array.isArray(d.tickets))S.tickets=d.tickets;tid=d.tid||tid}}catch(e){}})();
+  if(d&&Array.isArray(d.bookings)){bookings.splice(0,bookings.length,...d.bookings);Object.assign(S.profile,d.profile||{});S.auth=d.auth||null;(d.cpros||[]).forEach(p=>{p.blockedISO=new Set();if(!pros.some(x=>x.ck===p.ck))pros.push(p)});Object.assign(ACCTS,d.accts||{});if(S.auth&&!ACCTS[S.auth.email])ACCTS[S.auth.email]=S.profile;bid=d.bid||bid;if(Array.isArray(d.notes))S.notes=d.notes;nid=d.nid||nid;if(Array.isArray(d.tickets))S.tickets=d.tickets;tid=d.tid||tid}}catch(e){}})();
 const _render=render;
-render=function(keep){_render(keep);try{localStorage.setItem('glowly',JSON.stringify({auth:S.auth,accts:ACCTS,bookings,profile:S.profile,bid,notes:S.notes,nid,tickets:S.tickets,tid}))}catch(e){}};
+render=function(keep){_render(keep);try{localStorage.setItem('glowly',JSON.stringify({cpros:pros.filter(p=>p.cloud).map(p=>({...p,blockedISO:undefined})),auth:S.auth,accts:ACCTS,bookings,profile:S.profile,bid,notes:S.notes,nid,tickets:S.tickets,tid}))}catch(e){}};
 try{
   const Cap=window.Capacitor;
   if(Cap&&Cap.registerPlugin){
