@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>Glowly – Groom Booking App</title>
+<style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --maroon:#7A1F3D; --maroon-d:#5c1530; --gold:#C9962B; --gold-l:#F3E3B8;
+  --cream:#FBF5EC; --card:#FFFFFF; --ink:#2A1B22; --mute:#7d6b73; --line:#eadfd3;
+  --ok:#2f7d4f; --warn:#b8741a; --bad:#b3342f;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#efe4d6;
+  background-image:radial-gradient(circle at 20% 10%,#f6e9d4 0,transparent 40%),radial-gradient(circle at 85% 90%,#ecd3d8 0,transparent 45%);}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+.phone{width:390px;height:800px;max-height:calc(100vh - 40px);background:var(--cream);border-radius:34px;
+  border:8px solid #1d1318;box-shadow:0 30px 60px rgba(60,20,35,.28);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.proto{background:#1d1318;color:#d9c9cf;padding:6px 10px 8px;display:flex;align-items:center;gap:8px;font-size:11px;flex:none}
+.proto span{opacity:.75;white-space:nowrap}
+.seg{display:flex;background:#33232b;border-radius:999px;padding:2px;flex:1}
+.seg button{flex:1;border:0;background:none;color:#cdb9c1;font:600 12px 'Poppins',sans-serif;padding:6px 4px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--gold);color:#2a1b22}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scroll-behavior:smooth}
+.tabs{flex:none;display:flex;background:#fff;border-top:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:12px 4px 11px;font:600 12px 'Poppins',sans-serif;color:var(--mute);cursor:pointer;position:relative}
+.tabs button.on{color:var(--maroon)}
+.tabs button.on::after{content:"";position:absolute;left:30%;right:30%;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--maroon)}
+.pad{padding:16px}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:700;line-height:1.1}
+h1{font-size:30px;color:var(--maroon)} h2{font-size:23px} h3{font-size:19px}
+.sub{color:var(--mute);font-size:13px;margin-top:4px}
+.brand{display:flex;align-items:center;gap:8px;font:700 13px 'Poppins',sans-serif;color:var(--maroon);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.brand i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--maroon));display:inline-block}
+input[type=text],select,textarea{width:100%;font:500 14px 'Poppins',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--maroon)}
+textarea{min-height:76px;resize:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 12.5px 'Poppins',sans-serif;cursor:pointer}
+.chip.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 16px 12px;box-shadow:0 2px 8px rgba(90,40,50,.05)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.av{flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px 'Poppins',sans-serif;width:56px;height:56px}
+.av.lg{width:92px;height:92px;font-size:34px;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.name{font-weight:700;font-size:15px}
+.meta{font-size:12.5px;color:var(--mute);margin-top:2px}
+.tick{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--ok);color:#fff;font-size:10px;margin-left:5px;vertical-align:1px}
+.price{font-weight:700;color:var(--maroon);font-size:14px}
+.star{color:var(--gold)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:700 15px 'Poppins',sans-serif;cursor:pointer;background:var(--maroon);color:#fff;text-align:center}
+.btn:active{background:var(--maroon-d)}
+.btn.ghost{background:#fff;color:var(--maroon);border:1.5px solid var(--maroon)}
+.btn.sm{display:inline-block;width:auto;padding:9px 16px;font-size:13px;border-radius:11px}
+.btn.ok{background:var(--ok)} .btn.bad{background:#fff;color:var(--bad);border:1.5px solid var(--bad)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.back{border:0;background:none;color:var(--maroon);font:700 14px 'Poppins',sans-serif;cursor:pointer;padding:14px 16px 4px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11px 'Poppins',sans-serif;letter-spacing:.02em}
+.b-pending{background:#fbeccd;color:var(--warn)} .b-ok{background:#d9efe1;color:var(--ok)} .b-bad{background:#f6d9d7;color:var(--bad)} .b-mute{background:#eee;color:#777}
+.hero{height:130px;background:linear-gradient(135deg,var(--maroon),#b2415f 55%,var(--gold));position:relative}
+.heroav{margin:-46px 16px 0;position:relative}
+.stats{display:flex;margin:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.stats div{flex:1;text-align:center;padding:12px 4px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font:700 19px 'Poppins',sans-serif;color:var(--maroon)}
+.stats small{font-size:11px;color:var(--mute)}
+.sec{padding:6px 16px 8px;font:700 12px 'Poppins',sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}
+.pkg{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0 16px 10px;background:#fff;cursor:pointer;display:flex;gap:12px;align-items:flex-start}
+.pkg.on{border-color:var(--maroon);background:#fdf1f4}
+.radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #cdbcc3;margin-top:2px}
+.pkg.on .radio{border:6px solid var(--maroon)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
+.tile{aspect-ratio:1;border-radius:12px;display:flex;align-items:flex-end;padding:7px;color:#fff;font:600 11px 'Poppins',sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.stick{position:sticky;bottom:0;background:linear-gradient(transparent,var(--cream) 30%);padding:18px 16px 14px}
+.steps{display:flex;gap:6px;padding:4px 16px 10px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)} .steps i.on{background:var(--maroon)}
+.cal{margin:0 16px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh button{border:0;background:var(--cream);width:32px;height:32px;border-radius:50%;font:700 16px 'Poppins',sans-serif;cursor:pointer;color:var(--maroon)}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.calg .dw{font:700 10.5px 'Poppins',sans-serif;color:var(--mute);padding:4px 0}
+.d{border:0;background:none;aspect-ratio:1;border-radius:10px;font:600 13px 'Poppins',sans-serif;color:var(--ink);cursor:pointer;position:relative}
+.d:disabled{color:#c9bcc1;cursor:default;background:none}
+.d.blocked{background:repeating-linear-gradient(45deg,#f3ece6,#f3ece6 4px,#eadfd5 4px,#eadfd5 8px);color:#a99a9f}
+.d.booked::after,.d.pend::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--maroon)}
+.d.pend::after{background:var(--gold)}
+.d.sel{background:var(--maroon);color:#fff}
+.d.today{outline:1.5px solid var(--gold)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:8px}
+.slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 16px 12px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;text-align:center;font:600 12.5px 'Poppins',sans-serif;cursor:pointer}
+.slot.on{border-color:var(--maroon);background:#fdf1f4;color:var(--maroon)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px}
+.sum{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.sum.t{border-top:1px dashed var(--line);margin-top:6px;padding-top:12px;font-weight:700;font-size:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:700 26px 'Poppins',sans-serif;color:var(--maroon)}
+.kpi small{font-size:12px;color:var(--mute)}
+.note{margin:0 16px 12px;padding:10px 12px;background:var(--gold-l);border-radius:12px;font-size:12.5px;color:#6b4e0e}
+.empty{text-align:center;color:var(--mute);padding:40px 30px;font-size:14px}
+.toast{position:absolute;left:16px;right:16px;bottom:74px;background:#2a1b22;color:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:500;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+.done{text-align:center;padding:48px 24px}
+.done .ring{width:84px;height:84px;border-radius:50%;background:var(--ok);color:#fff;font-size:42px;display:grid;place-items:center;margin:0 auto 18px}
+.rev{font-size:13.5px;line-height:1.45}
+.rev + .rev{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:480px){
+  .stage{padding:0;align-items:stretch}
+  .phone{width:100%;height:100dvh;max-height:none;border:0;border-radius:0}
+}
+
+.banner{margin:4px 16px 16px;border-radius:22px;padding:20px 18px;color:#fff;background:linear-gradient(135deg,#1f2a44,#3d5a80 58%,#C9962B);position:relative;overflow:hidden}
+.banner h2{font-size:27px;margin-bottom:6px}
+.banner p{font-size:13px;opacity:.92;max-width:230px}
+.banner .btn{margin-top:14px;width:auto;display:inline-block;padding:10px 18px;background:#fff;color:#1f2a44;font-size:13px}
+.banner::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.fns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px}
+.fn{border-radius:16px;padding:14px;color:#fff;cursor:pointer;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;border:0}
+.fn b{font:700 19px 'Poppins',sans-serif;line-height:1.1}
+.fn small{font:500 11.5px 'Poppins',sans-serif;opacity:.92;margin-top:3px}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:0 16px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.mini{flex:none;width:158px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer}
+.mini .av{width:46px;height:46px;font-size:16px;margin-bottom:8px}
+.how{display:flex;gap:10px;padding:0 16px 18px}
+.how div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:11.5px;color:var(--mute)}
+.how b{display:block;font:700 22px 'Poppins',sans-serif;color:var(--maroon)}
+.field{padding:0 16px 12px}
+.field label{display:block;font:700 11.5px 'Poppins',sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.menu{margin:0 16px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:14px;font:600 14px 'Poppins',sans-serif;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);text-align:left}
+.menu button:last-child{border:0}
+.menu span{color:var(--mute);font-weight:500}
+
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;font-size:11px}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on svg{stroke-width:2.3;fill:rgba(122,31,61,.10)}
+
+/* ---- white background / pink primary theme ---- */
+:root{--cream:#FFFFFF;--maroon:#D6336C;--maroon-d:#B0245A;--line:#F1D5DF;--mute:#7a6670;--gold-l:#FFF1D6}
+body{background:#fff;background-image:none}
+.card,.stats,.mini,.how div,.menu,.cal{box-shadow:0 2px 10px rgba(176,36,90,.07)}
+.calh button{background:#fdeaf1}
+.pkg.on,.slot.on{background:#fff0f5}
+.d.sel{background:var(--maroon);color:#fff}
+.banner{background:linear-gradient(135deg,#C2255C,#F06595 70%,#F8A5C2);color:#fff}
+.banner::after{background:rgba(255,255,255,.14)}
+.banner .btn{background:#fff;color:var(--maroon-d)}
+.tabs{box-shadow:0 -4px 14px rgba(176,36,90,.06)}
+.tabs button.on svg{fill:rgba(214,51,108,.12)}
+
+/* ---- Poppins + black text ---- */
+:root{--ink:#000;--mute:#333}
+body,button,input,select,textarea{font-family:'Poppins',system-ui,sans-serif}
+h1,h2,h3{font-weight:600;color:#000;letter-spacing:-.01em}
+h1{font-size:25px;line-height:1.25} h2{font-size:20px} h3{font-size:16px}
+.banner h2{font-size:22px;color:#fff}
+.fn b{font-size:16px;font-weight:600} .stats b,.kpi b,.how b{font-size:17px;font-weight:600}
+.brand,.back,.price,.stats b,.kpi b,.how b,.slot.on,.btn.ghost,.menu span{color:#000}
+.brand{font-size:12px}
+.back{font-weight:600}
+.badge{color:#000!important}
+.tabs button,.tabs button.on{color:#000}
+.tabs button.on svg{stroke:var(--maroon)}
+.tabs button{font-size:10.5px}
+.sec,.meta,.sub,.legend,.empty,.how div,.stats small,.kpi small,.field label{color:#333}
+.name{font-weight:600}
+.btn.ghost{border-color:#000}
+.chip{color:#000} .chip.on{color:#fff}
+.banner p,.banner .btn{color:#fff} .banner .btn{color:var(--maroon-d)}
+.fn,.fn small,.tile{color:#fff}
+.note{color:#000}
+.sum.t{font-weight:600}
+
+/* ---- clean function cards ---- */
+.fhead{display:flex;align-items:flex-end;justify-content:space-between;padding:6px 16px 12px}
+.fhead button{border:0;background:none;color:var(--maroon);font:600 13px 'Poppins',sans-serif;cursor:pointer;padding:4px 0}
+.fns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 18px}
+.fc{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 10px rgba(176,36,90,.06);transition:transform .15s,box-shadow .15s,border-color .15s;font-family:'Poppins',sans-serif}
+.fc:active{transform:scale(.97);border-color:var(--maroon)}
+.fi{width:46px;height:46px;border-radius:15px;background:#FDEAF1;display:grid;place-items:center;margin-bottom:10px}
+.fi svg{width:24px;height:24px;fill:none;stroke:var(--maroon);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ft{font-weight:600;font-size:14.5px;color:#000;line-height:1.25}
+.fd{font-size:11.5px;color:#444;line-height:1.35}
+.fa{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:#f7f7f8;color:#000;display:grid;place-items:center;font-size:16px;line-height:1;padding-bottom:2px}
+.check{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #cdbcc3;margin-top:1px;display:grid;place-items:center;background:#fff}
+.check::after{content:"✓";color:#fff;font-size:13px;font-weight:700;opacity:0;line-height:1}
+.pkg.on .check{background:var(--maroon);border-color:var(--maroon)} .pkg.on .check::after{opacity:1}
+html,body{overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.screen{overscroll-behavior:contain}
+@media (max-width:480px){
+  .phone{padding-top:env(safe-area-inset-top,0px);background:#fff}
+  .tabs{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+
+/* ---- Glowly logo palette: #D6336C primary, #FAA2C1 mid, #FFDEEB tint ---- */
+:root{--maroon:#D6336C;--maroon-d:#B82A5C;--line:#F7D0E0;--tint:#FFDEEB;--mid:#FAA2C1}
+.banner{background:linear-gradient(135deg,#D6336C,#E8588D 55%,#FAA2C1);color:#fff}
+.banner .btn{background:#fff;color:#B82A5C}
+.fi,.calh button{background:#FFDEEB}
+.pkg.on,.slot.on{background:#FFF0F6}
+.card,.stats,.mini,.how div,.menu,.cal,.fc{box-shadow:0 2px 10px rgba(214,51,108,.08)}
+.tabs{box-shadow:0 -4px 14px rgba(214,51,108,.07)}
+.tabs button.on svg{fill:rgba(214,51,108,.14)}
+.d.today{outline-color:#FAA2C1}
+.d.sel{background:#D6336C;color:#fff}
+.brand i{display:none}
+.brand svg{width:26px;height:26px;flex:none}
+.brand{gap:9px}
+
+.cityw{position:relative}
+.sugs{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 22px rgba(214,51,108,.16);z-index:5;overflow:hidden}
+.sugs:empty{display:none}
+.sug{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:#fff;padding:11px 14px;font:500 14px 'Poppins',sans-serif;color:#000;text-align:left;cursor:pointer;border-bottom:1px solid #fbeaf1}
+.scs{max-height:210px;overflow:auto}.sug:last-child{border:0}.sug:active{background:#FFF0F6}
+.sug span{font-size:11.5px;color:#555;flex:none}
+.phrow{display:flex;gap:8px;margin-top:8px}
+.pfx{flex:none;min-width:64px;display:grid;place-items:center;background:#FFF0F6;border:1px solid var(--line);border-radius:12px;font:600 14px 'Poppins',sans-serif;color:#000;padding:0 10px}
+.req{color:#B3342F;font-weight:700}.al{margin-bottom:10px}.alab{font:500 12.5px 'Poppins',sans-serif;color:#000;margin-bottom:5px}.aerr{color:#B3342F;font:500 12px 'Poppins',sans-serif;margin-top:4px}
+.phint{font-size:12px;margin-top:6px;color:#444}
+.phint.bad{color:#B3342F;font-weight:600}
+input.bad{border-color:#B3342F}
+
+.nbar{display:flex;justify-content:space-between;padding:0 16px 6px}
+.nbar button{border:0;background:none;font:600 13px 'Poppins',sans-serif;color:var(--maroon);cursor:pointer;padding:6px 0}
+.nbar button[disabled]{color:#999;cursor:default}
+.nitem{display:flex;gap:12px;align-items:flex-start;width:calc(100% - 32px);margin:0 16px 10px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:left;cursor:pointer;font-family:'Poppins',sans-serif;position:relative;box-shadow:0 2px 10px rgba(214,51,108,.06)}
+.nitem.unread{background:#FFF5F9;border-color:#FAA2C1}
+.nic{flex:none;width:40px;height:40px;border-radius:13px;background:#FFDEEB;display:grid;place-items:center}
+.nic svg{width:21px;height:21px;fill:none;stroke:var(--maroon);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nic.ok{background:#DDF3E6}.nic.ok svg{stroke:#2f7d4f}
+.nic.cancel{background:#F8DEDC}.nic.cancel svg{stroke:#B3342F}
+.nbody{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.nbody b{font-size:14px;color:#000;font-weight:600}
+.nbody span{font-size:12.5px;color:#222;line-height:1.4}
+.nbody em{font-style:normal;font-size:11.5px;color:#555;margin-top:2px}
+.ndot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--maroon);margin-top:6px}
+.nbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--maroon);color:#fff;font:600 11px 'Poppins',sans-serif;margin-right:6px}
+.hcta{margin:0 16px 14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#D6336C,#E8588D 55%,#FAA2C1);color:#fff;display:flex;flex-direction:column;gap:12px}
+.hcta b{font:600 16px 'Poppins',sans-serif;color:#fff}
+.hcta span{font-size:12.5px;opacity:.95;display:block;margin-top:2px}
+.hcta .btn{background:#fff;color:#B82A5C;width:auto;align-self:flex-start;padding:10px 22px;font-size:14px}
+.hb{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 10px;padding:12px 14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;text-align:left;cursor:pointer;font-family:'Poppins',sans-serif}
+.hb.on{border-color:var(--maroon);background:#FFF5F9}
+.hb .check{border-radius:50%}
+.hb.on .check{background:var(--maroon);border-color:var(--maroon)}.hb.on .check::after{opacity:1}
+.hbt{flex:1;min-width:0;display:flex;flex-direction:column}
+.hbt b{font-size:13.5px;font-weight:600;color:#000}.hbt span{font-size:12px;color:#444}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 14px}
+.hc{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;font-family:'Poppins',sans-serif;text-align:left;box-shadow:0 2px 10px rgba(214,51,108,.06)}
+.hc:active{border-color:var(--maroon)}
+.hc b{font-size:13.5px;font-weight:600;color:#000;line-height:1.25}
+.hc .fi{margin-bottom:0;width:42px;height:42px}
+.faq{margin:0 16px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq details{border-bottom:1px solid #fbeaf1;padding:13px 14px}.faq details:last-child{border:0}
+.faq summary{font:600 13.5px 'Poppins',sans-serif;color:#000;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--maroon);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{font-size:12.5px;color:#222;line-height:1.5;margin-top:8px}
+.hnote{margin:4px 16px 20px;font-size:11.5px;color:#555;text-align:center}
+.hl{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.hl button{border:0;background:none;color:var(--maroon);font:600 12.5px 'Poppins',sans-serif;cursor:pointer;padding:2px 0}
+.chatwrap{min-height:100%;display:flex;flex-direction:column}
+.chathead{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.chathead .back{padding:0 6px 0 0;font-size:24px;line-height:1}
+.cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#D6336C,#FAA2C1);color:#fff;display:grid;place-items:center;font:700 16px 'Poppins',sans-serif;flex:none}
+.chathead b{display:block;font:600 14.5px 'Poppins',sans-serif;color:#000}
+.chathead small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#444}
+.chathead small i{width:7px;height:7px;border-radius:50%;background:#2f7d4f}
+.chatlog{flex:1;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.m{display:flex}.m.me{justify-content:flex-end}
+.bub{max-width:84%;padding:10px 13px;border-radius:16px;border-top-left-radius:5px;font-size:13.5px;line-height:1.45;color:#000;background:#fff;border:1px solid var(--line)}
+.m.me .bub{background:var(--maroon);color:#fff;border-color:var(--maroon);border-top-left-radius:16px;border-top-right-radius:5px}
+.bub.bc{display:flex;flex-direction:column;gap:2px;background:#FFF5F9;border-color:#FAA2C1}
+.bub.bc b{font-weight:600}.bub.bc span{font-size:12px;color:#333}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
+.qb{border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:999px;padding:8px 14px;font:600 12.5px 'Poppins',sans-serif;cursor:pointer;text-align:left}
+.qb:active{background:#FFF0F6}
+.typing{display:flex;gap:4px;padding:13px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bl 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chatin{position:sticky;bottom:0;z-index:4;display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+.chatin input{flex:1;border-radius:999px;padding:11px 16px}
+.send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--maroon);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.fbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
+.fbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:999px;padding:8px 14px;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.fbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.fbtn.on{background:var(--maroon);color:#fff}
+.fbtn b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:999px;background:var(--maroon);color:#fff;font-size:11px;padding:0 5px}
+.fbtn.on b{background:#fff;color:var(--maroon)}
+.fchip{border:0;background:#FFDEEB;color:#000;border-radius:999px;padding:7px 12px;font:500 12.5px 'Poppins',sans-serif;cursor:pointer}
+.flink{border:0;background:none;color:var(--maroon);font:600 12.5px 'Poppins',sans-serif;cursor:pointer;padding:6px 4px}
+.fpanel{margin:12px 16px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px rgba(214,51,108,.1)}
+.ff{margin-bottom:12px}
+.ff label{display:block;font:700 11.5px 'Poppins',sans-serif;color:#333;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+
+.sbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:500 14px 'Poppins',sans-serif;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#000;cursor:pointer}
+.sbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--maroon);stroke-width:2;stroke-linecap:round}
+.sbtn span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbtn .ph{color:#777}
+.sov{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{width:100%;max-height:92%;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.2);animation:sup .22s ease-out}
+@keyframes sup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sgrab{width:42px;height:4px;border-radius:4px;background:#ddd;margin:0 auto 12px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.shead b{font:700 17px 'Poppins',sans-serif;color:#000}
+.shead button{border:0;background:#f4f4f5;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;color:#000}
+.sheet .ff{margin-bottom:14px}
+.sheet .ff label{display:block;font:700 11.5px 'Poppins',sans-serif;color:#333;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.sheet .ff label i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;color:#777}
+.sheet input[type=number]{width:100%;font:500 14px 'Poppins',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#000;outline:none}
+.sheet input[type=number]:focus{border-color:var(--maroon)}
+.prow{display:flex;align-items:center;gap:10px}.prow>span{color:#555;font-weight:600}
+.pq{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pq button{border:1px solid var(--line);background:#fff;color:#000;border-radius:999px;padding:6px 12px;font:500 12px 'Poppins',sans-serif;cursor:pointer}
+.pq button{display:inline-flex;align-items:center;gap:6px}.pq button u{text-decoration:none;display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid #999;border-radius:5px;font-size:11px;color:#fff;line-height:1}
+.pq button.on{background:#FFDEEB;border-color:var(--maroon)}.pq button.on u{background:var(--maroon);border-color:var(--maroon)}
+.sact{display:flex;gap:10px;margin-top:6px}.sact .btn{flex:1}
+.serr{color:#B3342F;font:500 12px 'Poppins',sans-serif;margin-top:6px;min-height:0}
+.rc{padding:12px 18px 8px;font:500 12.5px 'Poppins',sans-serif;color:#333}
+.avl{margin-top:8px;display:inline-block;background:#DDF3E6;color:#000;border-radius:999px;padding:3px 10px;font:600 11.5px 'Poppins',sans-serif}
+.ff input[type=date]{width:100%;font:500 14px 'Poppins',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#000;min-height:46px;outline:none}
+.ff input[type=date]:focus{border-color:var(--maroon)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="screen" id="screen"></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const z=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nice=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ADVANCE=0.30, TRAVEL=1000;
+
+/* ---------- demo data ---------- */
+const FUNCS=[
+ ['Wedding','Groom look for the big day','#1f2a44','#3d5a80'],
+ ['Engagement','Sharp and camera-ready','#7A1F3D','#b2415f'],
+ ['Puberty function','Family ceremony styling','#2f7d4f','#7bb88f'],
+ ['College event','Farewell, fest, day events','#3d5a80','#6c8fbf'],
+ ['Photoshoot','Pre-wedding or portfolio','#8a5a1b','#C9962B'],
+ ['Reception','Evening look and styling','#5c1530','#d38aa3']
+];
+const FICON={
+ 'Wedding':'<circle cx="9" cy="15" r="5"/><circle cx="15.5" cy="15" r="5"/><path d="M12 3.5l1.6 1.6L12 6.7 10.4 5.1z"/>',
+ 'Engagement':'<circle cx="12" cy="16" r="5"/><path d="M8.5 3.5h7l2 3-5.5 4.5L6.5 6.5z"/>',
+ 'Puberty function':'<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 3v4M17 5h4M19 16v4M17 18h4"/>',
+ 'College event':'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
+ 'Photoshoot':'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/>',
+ 'Reception':'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/>'
+};
+const FN=FUNCS.map(f=>f[0]);
+const SLOTS=['5:00 AM','7:00 AM','9:00 AM','12:00 PM','3:00 PM','6:00 PM'];
+const pros=[
+ {id:1,name:'Karthik Raja',area:'Anna Nagar, Chennai',svc:['Groom styling','Hair & beard'],fn:['Wedding','Engagement','Reception','Photoshoot'],yrs:7,rating:4.8,rev:176,jobs:260,c:['#D6336C','#F06595'],
+  bio:'Groom makeover specialist: skin prep, hair, beard sculpting and veshti or sherwani finishing. I come to your home or mandapam.',
+  pk:[{id:'a',n:'Groom Wedding Look',d:'Skin prep, hair, beard shaping, final touch-up',p:8000},{id:'b',n:'Reception Look',d:'Evening grooming and styling',p:5000},{id:'c',n:'Hair & Beard Styling',d:'Cut, shape and set',p:1500}],
+  blocked:[3,4,11,18,19,33],reviews:[['Arun V.','On time, calm and the beard shaping was perfect. Got many compliments.'],['Siva R.','Made my wedding morning stress-free.']]},
+ {id:2,name:'Priya Narayanan',area:'Adyar, Chennai',svc:['Bridal makeup','Photoshoot makeup'],fn:['Wedding','Engagement','Reception','Puberty function','Photoshoot'],yrs:8,rating:4.9,rev:212,jobs:340,c:['#E64980','#FAA2C1'],
+  bio:'HD and airbrush artist for brides and family functions. Also styles puberty ceremonies and photoshoots.',
+  pk:[{id:'a',n:'Full Bridal Look',d:'HD/airbrush makeup, hair, saree draping',p:18000},{id:'b',n:'Puberty Function Look',d:'Makeup, hair and flowers',p:6000},{id:'c',n:'Photoshoot Makeup',d:'Makeup and hair for the shoot',p:7000}],
+  blocked:[9,10,16,23,24,37],reviews:[['Divya S.','Calm and on time even at 3 AM. My makeup lasted the whole day.']]},
+ {id:3,name:'Lokesh Babu',area:'RS Puram, Coimbatore',svc:['Groom styling','Photoshoot makeup'],fn:['College event','Photoshoot','Wedding'],yrs:5,rating:4.7,rev:92,jobs:140,c:['#C2255C','#F783AC'],
+  bio:'Clean, modern looks for college events, farewell day and photoshoots. Also does groom wedding looks.',
+  pk:[{id:'a',n:'College Event Look',d:'Hair styling and light grooming',p:2500},{id:'b',n:'Photoshoot Look',d:'Grooming and styling for the shoot',p:4500},{id:'c',n:'Groom Wedding Look',d:'Full groom makeover',p:7000}],
+  blocked:[2,5,6,15,20,28],reviews:[['Naveen K.','Great for our farewell day. Quick and affordable.']]},
+ {id:4,name:'Meena Subramani',area:'Peelamedu, Coimbatore',svc:['Bridal makeup','Photoshoot makeup'],fn:['Puberty function','Engagement','Wedding','College event'],yrs:6,rating:4.8,rev:143,jobs:210,c:['#D6336C','#FAA2C1'],
+  bio:'Natural, glowing looks for family functions, engagements and weddings.',
+  pk:[{id:'a',n:'Puberty Function Look',d:'Makeup, hair, draping',p:5500},{id:'b',n:'Engagement Look',d:'Soft glam and hair',p:9000},{id:'c',n:'College Event Look',d:'Day makeup and hair',p:2800}],
+  blocked:[7,8,21,22,30],reviews:[['Nandhini R.','Draping was flawless. Very gentle and patient.']]},
+ {id:5,name:'Arvind Sundar',area:'KK Nagar, Madurai',svc:['Groom styling','Hair & beard'],fn:['Wedding','Photoshoot','College event','Engagement'],yrs:4,rating:4.6,rev:64,jobs:88,c:['#B82A5C','#F06595'],
+  bio:'Beard design and hair styling for grooms and groomsmen.',
+  pk:[{id:'a',n:'Groom Wedding Look',d:'Hair, beard and skin prep',p:6500},{id:'b',n:'Photoshoot Look',d:'Styling for pre-wedding shoot',p:4000}],
+  blocked:[1,12,13,25],reviews:[['Prakash M.','Beard design came out exactly like my reference.']]},
+ {id:6,name:'Kavya Rao',area:'Anna Nagar, Madurai',svc:['Bridal makeup','Photoshoot makeup'],fn:['Puberty function','Engagement','Photoshoot'],yrs:5,rating:4.7,rev:98,jobs:130,c:['#E64980','#FFA8C5'],
+  bio:'Hair and makeup for family functions and shoots. Fresh-flower styling included.',
+  pk:[{id:'a',n:'Puberty Function Look',d:'Makeup, jadai and flowers',p:5000},{id:'b',n:'Photoshoot Look',d:'Makeup and hair',p:6500}],
+  blocked:[4,14,15,27],reviews:[['Sowmya P.','Her jadai work is stunning.']]}
+];
+pros.forEach(p=>p.blockedISO=new Set(p.blocked.map(o=>iso(addDays(TODAY,o+7)))));
+
+let bid=100;
+const bookings=[
+ {id:++bid,proId:1,pkgIds:['a'],client:'Siva R.',fn:'Wedding',date:iso(addDays(TODAY,40)),slot:'5:00 AM',place:'At my venue',address:'',notes:'',status:'Confirmed'}
+];
+const proOf=id=>pros.find(p=>p.id===id);
+const pkgsOf=b=>b.pkgIds.map(i=>proOf(b.proId).pk.find(k=>k.id===i));
+const total=b=>pkgsOf(b).reduce((t,k)=>t+k.p,0)+(b.place==='At my venue'?TRAVEL:0);
+
+/* ---------- state ---------- */
+/* ---------- profile data: countries (dial codes) and Indian cities ---------- */
+const COUNTRIES=(`India|IN|91;Afghanistan|AF|93;Albania|AL|355;Algeria|DZ|213;American Samoa|AS|1684;Andorra|AD|376;Angola|AO|244;Anguilla|AI|1264;Antigua and Barbuda|AG|1268;Argentina|AR|54;Armenia|AM|374;Aruba|AW|297;Australia|AU|61;Austria|AT|43;Azerbaijan|AZ|994;Bahamas|BS|1242;Bahrain|BH|973;Bangladesh|BD|880;Barbados|BB|1246;Belarus|BY|375;Belgium|BE|32;Belize|BZ|501;Benin|BJ|229;Bermuda|BM|1441;Bhutan|BT|975;Bolivia|BO|591;Bosnia and Herzegovina|BA|387;Botswana|BW|267;Brazil|BR|55;British Virgin Islands|VG|1284;Brunei|BN|673;Bulgaria|BG|359;Burkina Faso|BF|226;Burundi|BI|257;Cambodia|KH|855;Cameroon|CM|237;Canada|CA|1;Cape Verde|CV|238;Cayman Islands|KY|1345;Central African Republic|CF|236;Chad|TD|235;Chile|CL|56;China|CN|86;Colombia|CO|57;Comoros|KM|269;Congo|CG|242;Congo (DR)|CD|243;Cook Islands|CK|682;Costa Rica|CR|506;Côte d'Ivoire|CI|225;Croatia|HR|385;Cuba|CU|53;Curaçao|CW|599;Cyprus|CY|357;Czech Republic|CZ|420;Denmark|DK|45;Djibouti|DJ|253;Dominica|DM|1767;Dominican Republic|DO|1809;Ecuador|EC|593;Egypt|EG|20;El Salvador|SV|503;Equatorial Guinea|GQ|240;Eritrea|ER|291;Estonia|EE|372;Eswatini|SZ|268;Ethiopia|ET|251;Falkland Islands|FK|500;Faroe Islands|FO|298;Fiji|FJ|679;Finland|FI|358;France|FR|33;French Guiana|GF|594;French Polynesia|PF|689;Gabon|GA|241;Gambia|GM|220;Georgia|GE|995;Germany|DE|49;Ghana|GH|233;Gibraltar|GI|350;Greece|GR|30;Greenland|GL|299;Grenada|GD|1473;Guadeloupe|GP|590;Guam|GU|1671;Guatemala|GT|502;Guinea|GN|224;Guinea-Bissau|GW|245;Guyana|GY|592;Haiti|HT|509;Honduras|HN|504;Hong Kong|HK|852;Hungary|HU|36;Iceland|IS|354;Indonesia|ID|62;Iran|IR|98;Iraq|IQ|964;Ireland|IE|353;Israel|IL|972;Italy|IT|39;Jamaica|JM|1876;Japan|JP|81;Jordan|JO|962;Kazakhstan|KZ|7;Kenya|KE|254;Kiribati|KI|686;Kuwait|KW|965;Kyrgyzstan|KG|996;Laos|LA|856;Latvia|LV|371;Lebanon|LB|961;Lesotho|LS|266;Liberia|LR|231;Libya|LY|218;Liechtenstein|LI|423;Lithuania|LT|370;Luxembourg|LU|352;Macau|MO|853;Madagascar|MG|261;Malawi|MW|265;Malaysia|MY|60;Maldives|MV|960;Mali|ML|223;Malta|MT|356;Marshall Islands|MH|692;Martinique|MQ|596;Mauritania|MR|222;Mauritius|MU|230;Mexico|MX|52;Micronesia|FM|691;Moldova|MD|373;Monaco|MC|377;Mongolia|MN|976;Montenegro|ME|382;Montserrat|MS|1664;Morocco|MA|212;Mozambique|MZ|258;Myanmar|MM|95;Namibia|NA|264;Nauru|NR|674;Nepal|NP|977;Netherlands|NL|31;New Caledonia|NC|687;New Zealand|NZ|64;Nicaragua|NI|505;Niger|NE|227;Nigeria|NG|234;North Korea|KP|850;North Macedonia|MK|389;Norway|NO|47;Oman|OM|968;Pakistan|PK|92;Palau|PW|680;Palestine|PS|970;Panama|PA|507;Papua New Guinea|PG|675;Paraguay|PY|595;Peru|PE|51;Philippines|PH|63;Poland|PL|48;Portugal|PT|351;Puerto Rico|PR|1787;Qatar|QA|974;Réunion|RE|262;Romania|RO|40;Russia|RU|7;Rwanda|RW|250;Saint Kitts and Nevis|KN|1869;Saint Lucia|LC|1758;Saint Vincent and the Grenadines|VC|1784;Samoa|WS|685;San Marino|SM|378;São Tomé and Príncipe|ST|239;Saudi Arabia|SA|966;Senegal|SN|221;Serbia|RS|381;Seychelles|SC|248;Sierra Leone|SL|232;Singapore|SG|65;Slovakia|SK|421;Slovenia|SI|386;Solomon Islands|SB|677;Somalia|SO|252;South Africa|ZA|27;South Korea|KR|82;South Sudan|SS|211;Spain|ES|34;Sri Lanka|LK|94;Sudan|SD|249;Suriname|SR|597;Sweden|SE|46;Switzerland|CH|41;Syria|SY|963;Taiwan|TW|886;Tajikistan|TJ|992;Tanzania|TZ|255;Thailand|TH|66;Timor-Leste|TL|670;Togo|TG|228;Tonga|TO|676;Trinidad and Tobago|TT|1868;Tunisia|TN|216;Turkey|TR|90;Turkmenistan|TM|993;Turks and Caicos Islands|TC|1649;Tuvalu|TV|688;Uganda|UG|256;Ukraine|UA|380;United Arab Emirates|AE|971;United Kingdom|GB|44;United States|US|1;Uruguay|UY|598;US Virgin Islands|VI|1340;Uzbekistan|UZ|998;Vanuatu|VU|678;Vatican City|VA|379;Venezuela|VE|58;Vietnam|VN|84;Yemen|YE|967;Zambia|ZM|260;Zimbabwe|ZW|263`).split(';').map(x=>{const [name,iso,dial]=x.split('|');return {name,iso,dial}});
+const flag=iso=>String.fromCodePoint(...[...iso].map(c=>127397+c.charCodeAt(0)));
+const ccOf=iso=>COUNTRIES.find(c=>c.iso===iso)||COUNTRIES[0];
+const CITY_DATA={
+'Tamil Nadu':'Chennai,Coimbatore,Madurai,Tiruchirappalli (Trichy),Salem,Tirunelveli,Tiruppur,Erode,Vellore,Thoothukudi (Tuticorin),Dindigul,Thanjavur,Ranipet,Sivakasi,Karur,Udhagamandalam (Ooty),Hosur,Nagercoil,Kanchipuram,Kumbakonam,Rajapalayam,Pudukkottai,Neyveli,Nagapattinam,Cuddalore,Tiruvannamalai,Viluppuram,Krishnagiri,Namakkal,Pollachi,Theni,Karaikudi,Ambur,Vaniyambadi,Tambaram,Avadi,Tiruvallur,Mayiladuthurai,Perambalur,Ariyalur,Dharmapuri,Virudhunagar,Ramanathapuram,Kanyakumari,Coonoor,Kodaikanal,Palani,Mettupalayam,Gobichettipalayam,Sathyamangalam,Bhavani,Arakkonam,Chengalpattu,Mamallapuram,Rameswaram,Tenkasi,Valparai,Attur,Mettur,Panruti,Chidambaram,Sirkazhi,Thiruvarur,Tindivanam,Walajapet,Arani,Sankarankovil,Kovilpatti,Aruppukkottai,Paramakudi,Devakottai,Manapparai,Lalgudi,Musiri,Udumalaipettai,Dharapuram,Kangeyam,Palladam,Tiruchengode,Rasipuram,Komarapalayam,Sulur,Srirangam,Anna Nagar,Adyar,T. Nagar,Velachery,Ambattur,Poonamallee,Sriperumbudur,Gudiyatham,Ariyalur,Thirumangalam,Usilampatti,Melur,Peravurani,Pattukkottai,Orathanadu,Vedaranyam,Tharangambadi,Sholinganallur,Perungudi,Medavakkam,Pallavaram,Chromepet',
+'Andhra Pradesh':'Visakhapatnam,Vijayawada,Guntur,Nellore,Kurnool,Tirupati,Rajahmundry,Kakinada,Kadapa,Anantapur,Eluru,Ongole,Chittoor,Machilipatnam,Srikakulam,Vizianagaram,Amaravati,Nandyal,Tenali,Proddatur,Hindupur,Bhimavaram,Madanapalle,Guntakal,Dharmavaram,Gudivada,Narasaraopet,Tadipatri,Adoni,Tuni,Samalkot,Palakollu,Tanuku,Srikalahasti,Puttur,Chilakaluripet,Bapatla',
+'Telangana':'Hyderabad,Secunderabad,Warangal,Nizamabad,Karimnagar,Khammam,Ramagundam,Mahbubnagar,Nalgonda,Adilabad,Siddipet,Suryapet,Miryalaguda,Jagtial,Mancherial,Kothagudem,Bodhan,Sangareddy,Medak,Vikarabad,Wanaparthy,Kamareddy,Tandur',
+'Karnataka':'Bengaluru (Bangalore),Mysuru (Mysore),Hubballi,Dharwad,Mangaluru (Mangalore),Belagavi (Belgaum),Kalaburagi (Gulbarga),Ballari (Bellary),Davanagere,Vijayapura (Bijapur),Shivamogga (Shimoga),Tumakuru,Raichur,Bidar,Hosapete,Udupi,Hassan,Mandya,Chitradurga,Kolar,Chikkamagaluru,Madikeri,Gadag,Bagalkot,Haveri,Karwar,Ramanagara,Chikkaballapur,Hospet,Bhadravati,Sirsi,Gokak,Robertsonpet,Yelahanka,Whitefield,Electronic City,Koppal,Yadgir,Chamarajanagar,Sakleshpur,Puttur,Kundapura',
+'Kerala':'Thiruvananthapuram (Trivandrum),Kochi (Cochin),Kozhikode (Calicut),Thrissur,Kollam,Alappuzha (Alleppey),Palakkad,Kannur,Kottayam,Malappuram,Kasaragod,Pathanamthitta,Idukki,Thodupuzha,Munnar,Guruvayur,Kayamkulam,Perinthalmanna,Changanassery,Ernakulam,Kalpetta,Varkala,Attingal,Neyyattinkara,Nedumangad,Tirur,Vadakara,Thalassery,Payyanur,Kanhangad,Chalakudy,Irinjalakuda,Muvattupuzha,Perumbavoor,Aluva,Kattappana,Adoor,Punalur,Chengannur,Mavelikkara',
+'Maharashtra':'Mumbai,Pune,Nagpur,Thane,Nashik,Aurangabad (Chhatrapati Sambhajinagar),Solapur,Navi Mumbai,Kolhapur,Amravati,Nanded,Sangli,Jalgaon,Akola,Latur,Dhule,Ahmednagar,Chandrapur,Parbhani,Ichalkaranji,Jalna,Ambarnath,Bhiwandi,Malegaon,Satara,Beed,Yavatmal,Osmanabad (Dharashiv),Wardha,Ratnagiri,Panvel,Kalyan,Dombivli,Vasai-Virar,Mira-Bhayandar,Ulhasnagar,Pimpri-Chinchwad,Lonavala,Mahabaleshwar,Shirdi,Alibag,Baramati,Karad,Bhusawal,Nandurbar,Gondia,Bhandara,Hingoli,Washim,Buldhana,Sindhudurg,Pandharpur,Miraj,Kamptee,Khopoli,Karjat,Chiplun,Kudal,Malvan',
+'Gujarat':'Ahmedabad,Surat,Vadodara,Rajkot,Bhavnagar,Jamnagar,Junagadh,Gandhinagar,Anand,Nadiad,Morbi,Mehsana,Bharuch,Vapi,Navsari,Porbandar,Gandhidham,Bhuj,Surendranagar,Patan,Palanpur,Godhra,Valsad,Amreli,Dahod,Ankleshwar,Veraval,Botad,Kalol,Dwarka,Somnath,Himatnagar,Modasa,Deesa,Siddhpur,Unjha,Visnagar,Gondal,Jetpur,Wankaner',
+'Rajasthan':'Jaipur,Jodhpur,Udaipur,Kota,Ajmer,Bikaner,Bhilwara,Alwar,Sikar,Bharatpur,Pali,Sri Ganganagar,Jaisalmer,Chittorgarh,Tonk,Hanumangarh,Barmer,Churu,Jhunjhunu,Pushkar,Mount Abu,Bundi,Dausa,Dholpur,Sawai Madhopur,Beawar,Hindaun,Kishangarh,Nagaur,Banswara,Baran,Jhalawar,Rajsamand,Sirohi,Karauli,Nathdwara',
+'Madhya Pradesh':'Bhopal,Indore,Jabalpur,Gwalior,Ujjain,Sagar,Dewas,Satna,Ratlam,Rewa,Katni,Singrauli,Burhanpur,Khandwa,Bhind,Chhindwara,Guna,Shivpuri,Vidisha,Damoh,Mandsaur,Khargone,Neemuch,Narmadapuram (Hoshangabad),Itarsi,Sehore,Betul,Seoni,Morena,Ashoknagar,Pithampur,Mhow,Datia,Panna,Chhatarpur,Tikamgarh,Shahdol,Balaghat,Dhar,Jhabua,Barwani,Khajuraho,Orchha,Pachmarhi,Omkareshwar,Maihar',
+'Uttar Pradesh':'Lucknow,Kanpur,Ghaziabad,Agra,Varanasi,Meerut,Prayagraj (Allahabad),Bareilly,Aligarh,Moradabad,Saharanpur,Gorakhpur,Noida,Greater Noida,Firozabad,Jhansi,Muzaffarnagar,Mathura,Vrindavan,Ayodhya,Rampur,Shahjahanpur,Farrukhabad,Mau,Hapur,Etawah,Mirzapur,Bulandshahr,Sambhal,Amroha,Hardoi,Fatehpur,Raebareli,Orai,Sitapur,Bahraich,Modinagar,Unnao,Jaunpur,Lakhimpur Kheri,Hathras,Banda,Pilibhit,Barabanki,Mainpuri,Basti,Azamgarh,Ballia,Gonda,Sultanpur,Deoria,Budaun,Kasganj,Etah,Chandausi,Deoband,Khurja,Sikandrabad,Lalitpur,Chitrakoot,Kushinagar,Padrauna,Maharajganj,Bijnor,Najibabad,Mughalsarai,Obra,Ambedkar Nagar',
+'Bihar':'Patna,Gaya,Bhagalpur,Muzaffarpur,Purnia,Darbhanga,Bihar Sharif,Arrah,Begusarai,Katihar,Munger,Chhapra,Danapur,Bettiah,Saharsa,Hajipur,Sasaram,Dehri,Siwan,Motihari,Nawada,Bagaha,Buxar,Kishanganj,Sitamarhi,Jamalpur,Jehanabad,Aurangabad (Bihar),Madhubani,Samastipur,Araria,Supaul,Lakhisarai,Sheikhpura,Bodh Gaya,Rajgir,Nalanda,Vaishali,Jamui,Banka,Khagaria,Gopalganj',
+'West Bengal':'Kolkata,Howrah,Durgapur,Asansol,Siliguri,Bardhaman,Malda,Baharampur,Habra,Kharagpur,Shantipur,Dankuni,Dhulian,Ranaghat,Haldia,Raiganj,Krishnanagar,Nabadwip,Medinipur,Jalpaiguri,Balurghat,Basirhat,Bankura,Chandannagar,Darjeeling,Kalimpong,Cooch Behar,Purulia,Barasat,Bidhannagar (Salt Lake),Digha,Barrackpore,Serampore,Hooghly,Bishnupur,Jhargram,Alipurduar,Tamluk,Kalyani,Madhyamgram,Dum Dum,Rajarhat,New Town',
+'Odisha':'Bhubaneswar,Cuttack,Rourkela,Berhampur,Sambalpur,Puri,Balasore,Bhadrak,Baripada,Jharsuguda,Jeypore,Bargarh,Rayagada,Koraput,Angul,Dhenkanal,Kendujhar,Paradip,Konark,Talcher,Kendrapara,Jajpur,Sundargarh,Phulbani,Nabarangpur,Balangir,Kalahandi,Bhawanipatna',
+'Jharkhand':'Ranchi,Jamshedpur,Dhanbad,Bokaro Steel City,Deoghar,Phusro,Hazaribagh,Giridih,Ramgarh,Medininagar,Chirkunda,Chaibasa,Dumka,Sahibganj,Lohardaga,Gumla,Pakur,Godda,Chatra,Jhumri Telaiya,Koderma',
+'Chhattisgarh':'Raipur,Bhilai,Bilaspur (Chhattisgarh),Korba,Durg,Rajnandgaon,Raigarh,Jagdalpur,Ambikapur,Dhamtari,Mahasamund,Kawardha,Kanker,Janjgir,Champa,Naya Raipur',
+'Punjab':'Ludhiana,Amritsar,Jalandhar,Patiala,Bathinda,Mohali (SAS Nagar),Pathankot,Hoshiarpur,Batala,Moga,Abohar,Malerkotla,Khanna,Phagwara,Muktsar,Barnala,Firozpur,Kapurthala,Rupnagar (Ropar),Sangrur,Fazilka,Gurdaspur,Zirakpur,Rajpura,Nabha,Mansa,Tarn Taran,Nawanshahr',
+'Haryana':'Faridabad,Gurugram (Gurgaon),Panipat,Ambala,Yamunanagar,Rohtak,Hisar,Karnal,Sonipat,Panchkula,Bhiwani,Sirsa,Bahadurgarh,Jind,Kurukshetra,Kaithal,Rewari,Palwal,Fatehabad,Narnaul,Charkhi Dadri,Manesar,Nuh,Hansi,Thanesar',
+'Delhi':'New Delhi,Delhi,Dwarka,Rohini,Karol Bagh,Saket,Janakpuri,Lajpat Nagar,Pitampura,Connaught Place,Vasant Kunj,Mayur Vihar',
+'Himachal Pradesh':'Shimla,Dharamshala,Solan,Mandi,Palampur,Baddi,Nahan,Kullu,Manali,Hamirpur,Una,Bilaspur (Himachal),Chamba,Kangra,Dalhousie,Kasauli,Sundernagar,Parwanoo',
+'Jammu and Kashmir':'Srinagar,Jammu,Anantnag,Baramulla,Sopore,Kathua,Udhampur,Katra,Pulwama,Kupwara,Budgam,Rajouri,Poonch,Doda,Gulmarg,Pahalgam',
+'Ladakh':'Leh,Kargil',
+'Uttarakhand':'Dehradun,Haridwar,Roorkee,Haldwani,Rudrapur,Kashipur,Rishikesh,Nainital,Mussoorie,Pithoragarh,Almora,Kotdwar,Pauri,Srinagar (Uttarakhand),Bageshwar,Kichha,Ramnagar,Tehri,Champawat',
+'Assam':'Guwahati,Silchar,Dibrugarh,Jorhat,Nagaon,Tinsukia,Tezpur,Bongaigaon,Dhubri,Diphu,North Lakhimpur,Karimganj (Sribhumi),Goalpara,Sivasagar,Barpeta,Golaghat,Kokrajhar,Nalbari,Mangaldoi,Haflong',
+'Northeast India':'Imphal,Shillong,Aizawl,Kohima,Dimapur,Agartala,Itanagar,Gangtok,Pasighat,Tura,Lunglei,Namchi,Mokokchung,Tezu,Ziro,Churachandpur,Thoubal,Udaipur (Tripura),Dharmanagar,Jowai,Champhai,Naharlagun,Bomdila,Mangan',
+'Goa':'Panaji,Margao,Vasco da Gama,Mapusa,Ponda,Calangute,Candolim,Anjuna,Baga,Bicholim,Curchorem,Canacona',
+'Union Territories':'Chandigarh,Puducherry (Pondicherry),Karaikal,Mahe,Yanam,Port Blair,Kavaratti,Silvassa,Daman,Diu,Oulgaret,Ozhukarai'
+};
+const CITIES=[],_seen=new Set();Object.entries(CITY_DATA).forEach(([st,s])=>s.split(',').forEach(c=>{c=c.trim();const k=c+'|'+st;if(!_seen.has(k)){_seen.add(k);CITIES.push({c,s:st})}}));
+function citySuggest(q){
+  q=q.trim().toLowerCase();if(!q)return [];
+  const a=[],b=[];
+  for(const x of CITIES){const n=x.c.toLowerCase(),k=(x.c+' '+x.s).toLowerCase();if(n.startsWith(q))a.push(x);else if(k.includes(q))b.push(x)}
+  return a.concat(b).slice(0,8);
+}
+const citySugHTML=q=>citySuggest(q).map(x=>`<button type="button" class="sug" data-act="pickcity" data-v="${esc(x.c)}"><b>${esc(x.c)}</b><span>${esc(x.s)}</span></button>`).join('');
+/* phone rules: India = exactly 10 digits starting 6-9; others = 4 to 15 digits in total */
+function phoneRule(P){const c=ccOf(P.cc);return c.iso==='IN'?{min:10,max:10,hint:'Enter your 10-digit mobile number'}:{min:4,max:Math.max(4,15-c.dial.length),hint:'Enter your mobile number without the country code'}}
+function phoneMsg(P){
+  const r=phoneRule(P),n=P.phone.length;if(!n)return {ok:true,t:r.hint};
+  if(ccOf(P.cc).iso==='IN'&&!/^[6-9]/.test(P.phone))return {ok:false,t:'Indian mobile numbers start with 6, 7, 8 or 9'};
+  if(n<r.min)return {ok:false,t:(r.min===r.max?`${n} of ${r.min} digits`:`At least ${r.min} digits needed`)};
+  return {ok:true,t:r.min===r.max?`${n} of ${r.min} digits ✓`:`${n} digits ✓`};
+}
+
+const S={f:{city:'',pr:[],date:''},sd:null,hist:[],tab:'home',view:null,fn:'All functions',q:'',bf:'All',proId:null,step:1,draft:{},cal:{y:TODAY.getFullYear(),m:TODAY.getMonth()},
+         profile:{name:'Arun Kumar',cc:'IN',phone:'',city:'Chennai',pin:'',state:'',a1:'',a2:'',a3:'',address:''},last:null};
+
+/* ---------- notifications ---------- */
+const NICON={
+ sent:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5m-2.5-2.5h5"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/>',
+ cancel:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+ tip:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>'
+};
+const ago=ms=>Date.now()-ms*60000;
+S.notes=[
+ {id:3,type:'tip',title:'Save your address',msg:'Add your usual venue address in Profile to book faster next time.',t:ago(300),read:false},
+ {id:2,type:'tip',title:'Pay only an advance',msg:'You pay a 30% advance now and the balance to the artist after your function.',t:ago(2*24*60),read:true},
+ {id:1,type:'ok',title:'Welcome to Glowly',msg:'Find trusted groom, bridal and function artists who come to you.',t:ago(3*24*60),read:true}
+];
+let nid=10;
+function addNote(type,title,msg,bid){S.notes.unshift({id:++nid,type,title,msg,t:Date.now(),read:false,bid})}
+const unreadCount=()=>S.notes.filter(n=>!n.read).length;
+function timeAgo(t){
+  const m=Math.floor((Date.now()-t)/60000);
+  if(m<1)return 'Just now';if(m<60)return m+' min ago';
+  const h=Math.floor(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+  const d=Math.floor(h/24);return d===1?'Yesterday':new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function dayGroup(t){const a=new Date(t),b=new Date();const s=x=>x.toDateString();
+  if(s(a)===s(b))return 'Today';const y=new Date();y.setDate(b.getDate()-1);if(s(a)===s(y))return 'Yesterday';return 'Earlier'}
+function notesPage(){
+  const list=[...S.notes].sort((a,b)=>b.t-a.t),un=unreadCount();
+  let html=`<button class="back" data-act="back">‹ Back</button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h1>Notifications</h1><p class="sub">${un?un+' unread':'You are all caught up'}</p></div>`;
+  if(list.length){
+    html+=`<div class="nbar"><button data-act="markall" ${un?'':'disabled'}>Mark all as read</button><button data-act="clearnotes">Clear all</button></div>`;
+    let last='';
+    list.forEach(n=>{const g=dayGroup(n.t);if(g!==last){html+=`<div class="sec">${g}</div>`;last=g}
+      html+=`<button class="nitem ${n.read?'':'unread'}" data-act="opennote" data-id="${n.id}"><span class="nic ${n.type}"><svg viewBox="0 0 24 24" aria-hidden="true">${NICON[n.type]||NICON.tip}</svg></span><span class="nbody"><b>${esc(n.title)}</b><span>${esc(n.msg)}</span><em>${timeAgo(n.t)}</em></span>${n.read?'':'<i class="ndot"></i>'}</button>`});
+  }else html+=`<div class="empty">No notifications yet.<br>Booking updates will show up here.</div>`;
+  return html+'<div style="height:16px"></div>';
+}
+
+
+/* ---------- help & support (customer care + chat assistant) ---------- */
+S.tickets=[];S.help={bid:null};S.chat={msgs:[],q:[],busy:false,bid:null,await:null};
+let tid=4820;
+const POLICY_HRS=48;
+const recentB=()=>mine().sort((a,b)=>b.id-a.id).slice(0,3);
+const HICON={
+ cancel:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+ pay:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+ resched:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6"/>',
+ artist:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ late:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ safety:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16v.01"/>'
+};
+const HCATS=[['cancel','Cancel booking'],['pay','Payment & refund'],['resched','Reschedule'],['artist','Artist & makeover'],['late','Artist late or no-show'],['safety','Report a problem']];
+const FAQS=[
+ ['When can I cancel for free?','Any time before the artist confirms your request. After that, cancellation is free up to 48 hours before the function. Inside 48 hours the advance is not refunded. (Sample policy for this demo.)'],
+ ['How does payment work?','You pay a 30% advance when you send the request. The balance is paid directly to the artist after the function.'],
+ ['How long do refunds take?','Refunds go back to your original payment method in 5 to 7 working days.'],
+ ['Can I change my look or date?','Yes. Use Reschedule in the chat to pick a new date, or send a note to your artist about the look.']
+];
+const ctxB=()=>bookings.find(b=>b.id===S.chat.bid);
+function refundFor(b){const adv=Math.round(total(b)*ADVANCE);if(b.status==='Confirmed'){const hrs=(new Date(b.date+'T00:00:00')-Date.now())/36e5;return hrs>=POLICY_HRS?adv:0}return adv}
+function cancelBooking(id){
+  const b=bookings.find(x=>x.id===id);if(!b)return;
+  b.refund=refundFor(b);b.status='Cancelled';
+  addNote('cancel','Booking cancelled',`You cancelled your ${b.fn} with ${proOf(b.proId).name}. ${b.refund?`A refund of ${inr(b.refund)} is on its way.`:'No refund applies as it was inside the 48-hour window.'}`,b.id);
+}
+/* --- chat engine --- */
+function chatHTML(){
+  const C=S.chat;let h='';
+  C.msgs.forEach(m=>{
+    if(m.from==='me'){h+=`<div class="m me"><div class="bub">${esc(m.text)}</div></div>`;return}
+    if(m.card){const b=bookings.find(x=>x.id===m.card);if(b){const p=proOf(b.proId);h+=`<div class="m"><div class="bub bc"><b>${esc(b.fn)} with ${esc(p.name)}</b><span>${nice(b.date)} · ${b.slot}</span><span>${inr(total(b))} · ${b.status}</span></div></div>`}}
+    if(m.text)h+=`<div class="m"><div class="bub">${esc(m.text).replace(/\n/g,'<br>')}</div></div>`;
+  });
+  if(C.busy)h+='<div class="m"><div class="bub typing"><i></i><i></i><i></i></div></div>';
+  const last=C.msgs[C.msgs.length-1];
+  if(!C.busy&&!C.q.length&&last&&last.from==='bot'&&last.opts)h+=`<div class="qr">${last.opts.map((o,i)=>`<button class="qb" data-act="qr" data-i="${i}">${esc(o.l)}</button>`).join('')}</div>`;
+  return h;
+}
+function chatUpdate(){const el=$('chatlog');if(!el)return;el.innerHTML=chatHTML();const sc=$('screen');sc.scrollTop=sc.scrollHeight}
+function say(text,opts,card){S.chat.q.push({text,opts,card});pump()}
+function pump(){
+  const C=S.chat;if(C.busy||!C.q.length)return;
+  const m=C.q[0];
+  if(m.me){C.q.shift();C.msgs.push({from:'me',text:m.text});chatUpdate();pump();return}
+  C.busy=true;chatUpdate();
+  setTimeout(()=>{C.q.shift();C.msgs.push({from:'bot',text:m.text,opts:m.opts,card:m.card});C.busy=false;chatUpdate();pump()},m.card&&!m.text?350:Math.min(1100,350+(m.text||'').length*7));
+}
+function intent(t){
+  t=t.toLowerCase();const has=(...w)=>w.some(x=>t.includes(x));
+  if(has('human','agent','person','executive','call me','talk to','customer care'))return ['human'];
+  if(has('cancel'))return ['cancel'];
+  if(has('refund','money back'))return ['pay_refund'];
+  if(has('receipt','invoice','bill'))return ['pay_receipt'];
+  if(has('payment','paid','pay ','charged','deduct','upi','advance','money'))return ['pay'];
+  if(has('reschedule','change date','postpone','another date','different date','change time','change the date'))return ['resched'];
+  if(has('late','not come','didn','no show','no-show','not arrived','where is','not reach','arrive'))return ['late'];
+  if(has('allerg','rash','sensitive','skin'))return ['allergy'];
+  if(has('rude','behav','unsafe','harass','report','complain','misbehav'))return ['safety'];
+  if(has('look','package','makeover','makeup','style','hair','beard','artist'))return ['artist'];
+  if(has('phone','number','city','profile','login','account','password','otp'))return ['app'];
+  if(has('hi','hello','hey','help','menu'))return ['menu'];
+  return null;
+}
+function run(k,a){const f=FLOW[k];f?f(a):FLOW.fallback()}
+function sendText(t){
+  const C=S.chat,last=C.msgs[C.msgs.length-1];if(last&&last.opts)last.opts=null;
+  C.msgs.push({from:'me',text:t});chatUpdate();
+  if(C.await){const w=C.await;C.await=null;FLOW.note_save(t,w);return}
+  const it=intent(t);it?run(it[0],it[1]):run('fallback');
+}
+const MAIN=()=>[{l:'Cancel booking',k:'cancel'},{l:'Payment & refund',k:'pay'},{l:'Reschedule',k:'resched'},{l:'Artist & makeover',k:'artist'},{l:'Artist late / no-show',k:'late'},{l:'Report a problem',k:'safety'},{l:'Talk to a person',k:'human'}];
+const MORE=[{l:'Something else',k:'menu'},{l:"That's all",k:'end'}];
+function withB(k,fn){
+  const b=ctxB();if(b)return fn(b);
+  const l=recentB();
+  if(!l.length){say("I can't see any bookings on your account yet. Once you book an artist, I can help with cancellations, payments and more.",[{l:'Back to main menu',k:'menu'},{l:'Talk to a person',k:'human'}]);return}
+  say('Which booking is this about?',l.map(b=>({l:`${b.fn} · ${proOf(b.proId).name} · ${nice(b.date)}`,k:'setb',a:{id:b.id,next:k}})));
+}
+const FLOW={
+ menu(){say('What can I help you with?',MAIN())},
+ setb(a){S.chat.bid=a.id;S.help.bid=a.id;say(null,null,a.id);FLOW[a.next]()},
+ keep(){say('No problem. Your booking stays as it is.',MORE)},
+ end(){say('Thanks for chatting with Glowly Support. Have a great day!')},
+ fallback(){say("I'm not sure I understood that. Here is what I can help with:",MAIN())},
+ /* cancellation */
+ cancel(){withB('cancel',b=>{
+   if(b.status==='Cancelled'||b.status==='Declined'){say(`This booking is already ${b.status.toLowerCase()}.`+(b.status==='Cancelled'&&b.refund!=null?(b.refund?` A refund of ${inr(b.refund)} is being processed.`:' No refund applied.'):''),[{l:'Something else',k:'menu'}]);return}
+   const adv=Math.round(total(b)*ADVANCE),r=refundFor(b);
+   const msg=b.status==='Pending'?`${proOf(b.proId).name} hasn't confirmed this request yet, so you can cancel for free. Your advance of ${inr(adv)} will be refunded in full.`
+     :r?`You can cancel free of charge up to ${POLICY_HRS} hours before the function. Your advance of ${inr(adv)} will be refunded in full.`
+     :`This function is within ${POLICY_HRS} hours, so your advance of ${inr(adv)} is non-refundable as per the cancellation policy.`;
+   say(msg+'\n\nDo you want to cancel this booking?',[{l:'Yes, cancel it',k:'cancel_do',a:b.id},{l:'Reschedule instead',k:'resched'},{l:'No, keep my booking',k:'keep'}])})},
+ cancel_do(id){const b=bookings.find(x=>x.id===id);if(!b||b.status==='Cancelled'){FLOW.menu();return}
+   cancelBooking(id);
+   say(`Done. Your booking with ${proOf(b.proId).name} is cancelled.`+(b.refund?` Your refund of ${inr(b.refund)} will reach your original payment method in 5 to 7 working days.`:' No refund applies as it was inside the 48-hour window.'),MORE)},
+ /* payments */
+ pay(){say('What do you need help with?',[{l:'Refund status',k:'pay_refund'},{l:'Advance and balance amount',k:'pay_amount'},{l:'Money deducted, booking not showing',k:'pay_failed'},{l:'Receipt',k:'pay_receipt'},{l:'Back to main menu',k:'menu'}])},
+ pay_amount(){withB('pay_amount',b=>{const t=total(b),adv=Math.round(t*ADVANCE);say(`${b.fn} with ${proOf(b.proId).name}:\nTotal ${inr(t)}\nAdvance paid ${inr(adv)} (${Math.round(ADVANCE*100)}%)\nBalance ${inr(t-adv)}, paid to the artist after your function.`,[{l:'Refund status',k:'pay_refund'},{l:'Something else',k:'menu'}])})},
+ pay_refund(){withB('pay_refund',b=>{
+   if(b.status==='Cancelled'){const r=b.refund!=null?b.refund:refundFor(b);
+     say(r?`A refund of ${inr(r)} for your cancelled booking is being processed. It usually reaches your original payment method in 5 to 7 working days.`:'This booking was cancelled inside the 48-hour window, so the advance is non-refundable.',[{l:'Talk to a person',k:'human',a:{topic:'Refund query'}},{l:'Something else',k:'menu'}])}
+   else say(`There is no refund pending for this booking. It is currently ${b.status==='Pending'?'awaiting confirmation':b.status.toLowerCase()}. If you cancel it, I can tell you what refund applies.`,[{l:'Cancel this booking',k:'cancel'},{l:'Something else',k:'menu'}])})},
+ pay_failed(){say("I'm sorry about that. If money was deducted but you can't see the request in My bookings, the amount is normally returned automatically within 5 to 7 working days. I can raise a ticket so our team checks it right away.",[{l:'Raise a ticket',k:'human',a:{topic:'Payment deducted, booking not showing'}},{l:'Back to main menu',k:'menu'}])},
+ pay_receipt(){withB('pay_receipt',b=>{const t=total(b),adv=Math.round(t*ADVANCE);say(`Receipt for booking GLW-B${b.id}\n${pkgsOf(b).map(k=>k.n).join(' + ')}\nTotal ${inr(t)} · Advance ${inr(adv)}\n${nice(b.date)}, ${b.slot}\n\nIn the full app you can download this as a PDF.`,[{l:'Something else',k:'menu'}])})},
+ /* artist & makeover */
+ artist(){say('What would you like help with?',[{l:'Change my look or package',k:'look'},{l:'Send a message to my artist',k:'note'},{l:'Not happy with the makeover',k:'quality'},{l:'Skin allergy or sensitivity',k:'allergy'},{l:'Back to main menu',k:'menu'}])},
+ look(){withB('look',b=>say(`You can change the look or package before ${proOf(b.proId).name} confirms. If it's already confirmed, send them a note and they will adjust it. Any price difference is shared before the function.`,[{l:'Send a note to my artist',k:'note',a:{prefix:'Look change request: '}},{l:'Cancel and rebook',k:'cancel'},{l:'Something else',k:'menu'}]))},
+ note(a){withB('note',b=>{S.chat.await={bid:b.id,prefix:(a&&a.prefix)||'Message: '};say(`Type your message for ${proOf(b.proId).name} and I'll add it to your booking.`)})},
+ note_save(t,w){const b=bookings.find(x=>x.id===w.bid);if(b)b.notes=(b.notes?b.notes+' | ':'')+w.prefix+t;say('Done. I added your message to the booking so the artist can see it.',MORE)},
+ allergy(){withB('allergy',b=>say("Please tell your artist about any allergies or sensitive skin before the function, and do a small patch test a day earlier if you can. If you ever have a reaction, please see a doctor. Want me to add a note for your artist?",[{l:'Add a note for the artist',k:'note',a:{prefix:'Allergy / skin note: '}},{l:'Talk to a person',k:'human',a:{topic:'Skin allergy concern'}},{l:'Something else',k:'menu'}]))},
+ quality(){say("I'm sorry it wasn't what you expected. Please raise a complaint and our team will review it with your artist.",[{l:'Raise a complaint',k:'human',a:{topic:'Makeover quality complaint'}},{l:'Back to main menu',k:'menu'}])},
+ late(){withB('late',b=>{const p=proOf(b.proId);
+   if(b.status!=='Confirmed'){say(`This booking is ${b.status==='Pending'?'still waiting for the artist to confirm':b.status.toLowerCase()}, so nobody is scheduled to arrive yet.`,[{l:'Something else',k:'menu'}]);return}
+   if(b.date!==iso(TODAY)){say(`${p.name} is booked for ${nice(b.date)} at ${b.slot}, so they are not due yet. If you can't reach them closer to the day, come back here and I'll help.`,[{l:'Something else',k:'menu'}]);return}
+   say(`I've sent a delay alert to ${p.name} for your ${b.slot} slot. If they are more than 30 minutes late, you can ask our team to step in.`,[{l:'Talk to a person now',k:'human',a:{topic:'Artist late or not arrived'}},{l:'Cancel booking',k:'cancel'},{l:'Something else',k:'menu'}])})},
+ /* reschedule */
+ resched(){withB('resched',b=>{
+   if(b.status==='Cancelled'||b.status==='Declined'){say(`This booking is ${b.status.toLowerCase()}, so it can't be rescheduled. You can book a new slot from Search.`,[{l:'Something else',k:'menu'}]);return}
+   const p=proOf(b.proId),ds=[];
+   for(let i=1;i<=75&&ds.length<5;i++){const d=iso(addDays(TODAY,i));if(d!==b.date&&dateState(p,d)==='free')ds.push(d)}
+   if(!ds.length){say(`${p.name} has no free dates in the next 75 days. Please talk to our team.`,[{l:'Talk to a person',k:'human',a:{topic:'Reschedule help'}}]);return}
+   say(`${p.name} is free on these dates. Pick a new date for your ${b.fn} (same time, ${b.slot}). The artist will need to confirm again.`,[...ds.map(d=>({l:new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),k:'resched_pick',a:{id:b.id,d}})),{l:'Keep my current date',k:'keep'}])})},
+ resched_pick(a){const b=bookings.find(x=>x.id===a.id);b.date=a.d;b.status='Pending';addNote('sent','Reschedule requested',`${proOf(b.proId).name} will confirm your new date, ${nice(b.date)}.`,b.id);say(`Done. I've asked ${proOf(b.proId).name} to confirm ${nice(a.d)}. You'll get a notification when they reply.`,MORE)},
+ /* safety, account, human */
+ safety(){say("I'm sorry you had that experience. Your safety comes first. What happened?",[{l:'Artist behaved badly',k:'human',a:{topic:'Artist behaviour'}},{l:'Artist asked for extra money',k:'human',a:{topic:'Extra payment demanded'}},{l:'Something else',k:'human',a:{topic:'Other problem'}},{l:'Back to main menu',k:'menu'}])},
+ app(){say('Which one?',[{l:'Update my mobile number or city',k:'goprofile'},{l:'See my notifications',k:'gonotes'},{l:'Back to main menu',k:'menu'}])},
+ goprofile(){push();S.view=null;S.tab='profile';render()},
+ gonotes(){push();S.view='notes';render()},
+ human(a){
+   const topic=(a&&a.topic)||'General query';
+   const t={id:'GLW-'+(++tid),topic,bid:S.chat.bid,t:Date.now(),status:'Open'};S.tickets.unshift(t);
+   addNote('tip','Support ticket '+t.id,`We received your request: ${topic}. Our team will contact you within 24 hours.`);
+   say(`I've raised ticket ${t.id} for "${topic}". Our support team will contact you within 24 hours${S.profile.phone?` on +${ccOf(S.profile.cc).dial} ${S.profile.phone}`:''}. You can track it in Help & Support.`,S.profile.phone?MORE:[{l:'Add my mobile number',k:'goprofile'},{l:"That's all",k:'end'}]);
+ }
+};
+function startChat(k){
+  push();S.view='chat';S.chat={msgs:[],q:[],busy:false,bid:S.help.bid||null,await:null};render();
+  say(`Hi ${S.profile.name.split(' ')[0]}! I'm the Glowly virtual assistant.`);
+  const b=ctxB();if(b)say(null,null,b.id);
+  if(k){const c=HCATS.find(x=>x[0]===k);S.chat.q.push({me:true,text:c?c[1]:k});pump();run(k)}
+  else say('What can I help you with today?',MAIN());
+}
+function helpPage(){
+  const rb=recentB();if(S.help.bid&&!rb.some(b=>b.id===S.help.bid))S.help.bid=null;
+  let h=`<button class="back" data-act="back">‹ Back</button><div class="pad" style="padding-top:2px;padding-bottom:8px"><h1>Help &amp; Support</h1><p class="sub">We're here to help with your bookings</p></div>
+  <div class="hcta"><div><b>Chat with Glowly Assistant</b><span>Instant help with cancellations, payments, reschedules and more</span></div><button class="btn" data-act="startchat">Start chat</button></div>
+  <div class="sec">Which booking do you need help with?</div>`;
+  h+=rb.map(b=>`<button class="hb ${S.help.bid===b.id?'on':''}" data-act="helpb" data-id="${b.id}"><span class="check"></span><span class="hbt"><b>${esc(b.fn)} with ${esc(proOf(b.proId).name)}</b><span>${nice(b.date)} · ${b.slot}</span></span>${badge(b.status)}</button>`).join('');
+  h+=`<button class="hb ${S.help.bid?'':'on'}" data-act="helpb" data-id="0"><span class="check"></span><span class="hbt"><b>Not about a booking</b><span>General question</span></span></button>`;
+  h+=`<div class="sec" style="margin-top:6px">What do you need help with?</div><div class="hgrid">${HCATS.map(c=>`<button class="hc" data-act="opencat" data-v="${c[0]}"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${HICON[c[0]]}</svg></span><b>${esc(c[1])}</b></button>`).join('')}</div>`;
+  if(S.tickets.length)h+=`<div class="sec">Your support tickets</div>`+S.tickets.map(t=>`<div class="card"><div class="row"><div class="grow"><div class="name">${esc(t.id)}</div><div class="meta">${esc(t.topic)} · ${timeAgo(t.t)}</div></div><span class="badge b-pending">${esc(t.status)}</span></div></div>`).join('');
+  h+=`<div class="sec" style="margin-top:6px">Quick answers</div><div class="faq">${FAQS.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div><p class="hnote">Demo app: policies, tickets and replies shown here are samples.</p>`;
+  return h;
+}
+function chatPage(){
+  return `<div class="chatwrap"><div class="chathead"><button class="back" data-act="back" aria-label="Back">‹</button><div class="cav">G</div><div><b>Glowly Support</b><small><i></i>Virtual assistant · replies instantly</small></div></div>
+  <div id="chatlog" class="chatlog">${chatHTML()}</div>
+  <form class="chatin" id="chatform" autocomplete="off"><input type="text" id="chatinp" placeholder="Type your question…" autocomplete="off"><button type="submit" class="send" aria-label="Send">➤</button></form></div>`;
+}
+
+const TABS=[['home','Home'],['search','Search'],['bookings','My bookings'],['profile','Profile']];
+const ICONS={
+ home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/>',
+ bookings:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4m-7 8 2 2 4-4"/>',
+ profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'
+};
+
+/* ---------- bits ---------- */
+const av=(p,cls='')=>`<div class="av ${cls}" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>`;
+const badge=s=>({Pending:'<span class="badge b-pending">Awaiting confirmation</span>',Confirmed:'<span class="badge b-ok">Confirmed</span>',Declined:'<span class="badge b-bad">Declined</span>',Cancelled:'<span class="badge b-mute">Cancelled</span>'}[s]);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2400)}
+const mine=()=>bookings.filter(b=>b.client===S.profile.name);
+
+function dateState(p,d){
+  if(d<iso(TODAY))return 'past';
+  if(bookings.some(b=>b.proId===p.id&&b.date===d&&b.status==='Confirmed'))return 'booked';
+  if(p.blockedISO.has(d))return 'blocked';
+  return 'free';
+}
+function calendar(p){
+  const {y,m}=S.cal;const first=new Date(y,m,1);const n=new Date(y,m+1,0).getDate();
+  let cells=['S','M','T','W','T','F','S'].map(x=>`<div class="dw">${x}</div>`).join('')+'<div></div>'.repeat(first.getDay());
+  for(let i=1;i<=n;i++){
+    const d=iso(new Date(y,m,i));const st=dateState(p,d);
+    let cls='d';if(st==='blocked'||st==='booked')cls+=' blocked';if(S.draft.date===d)cls+=' sel';if(d===iso(TODAY))cls+=' today';
+    cells+=`<button class="${cls}" ${st!=='free'?'disabled':''} data-act="pickdate" data-d="${d}">${i}</button>`;
+  }
+  const label=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  return `<div class="cal"><div class="calh"><button data-act="calprev">‹</button><h3>${label}</h3><button data-act="calnext">›</button></div><div class="calg">${cells}</div><div class="legend"><span>▨ Not available</span><span>● Selected</span></div></div>`;
+}
+
+/* ---------- HOME ---------- */
+function miniCard(p){return `<div class="mini" data-act="openPro" data-id="${p.id}">${av(p)}<div class="name" style="font-size:14px">${esc(p.name)}</div><div class="meta">${esc(p.area.split(',')[1]||p.area)}</div><div class="meta"><span class="star">★</span> ${p.rating} · from ${inr(Math.min(...p.pk.map(k=>k.p)))}</div></div>`}
+function home(){
+  const up=mine().filter(b=>(b.status==='Confirmed'||b.status==='Pending')&&b.date>=iso(TODAY)).sort((a,b)=>a.date<b.date?-1:1)[0];
+  const first=S.profile.name.split(' ')[0];
+  return `<div class="pad" style="padding-bottom:10px"><div class="brand">Glowly</div><h1>Hi ${esc(first)},<br>look sharp for every function</h1></div>
+  <div class="banner"><h2>Book a groom artist</h2><p>Trusted freelance stylists who come to your home or venue.</p><button class="btn" data-act="gosearch">Find an artist</button></div>
+  ${up?`<div class="sec">Your next booking</div><div class="card" data-act="tab" data-v="bookings" style="cursor:pointer"><div class="row"><div class="grow"><div class="name">${esc(up.fn)} with ${esc(proOf(up.proId).name)}</div><div class="meta">${nice(up.date)} · ${up.slot}</div></div>${badge(up.status)}</div></div>`:''}
+  <div class="fhead"><div><h3>Book for a function</h3><p class="sub" style="margin-top:2px">Choose the occasion you need styling for</p></div><button data-act="gosearch">See all ›</button></div>
+  <div class="fns">${FUNCS.map(f=>`<button class="fc" data-act="fnpick" data-v="${f[0]}"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${FICON[f[0]]}</svg></span><span class="ft">${f[0]}</span><span class="fd">${f[1]}</span><span class="fa">›</span></button>`).join('')}</div>
+  <div class="sec">Top rated artists</div>
+  <div class="hs">${[...pros].sort((a,b)=>b.rating-a.rating).slice(0,5).map(miniCard).join('')}</div>
+  <div class="sec">How it works</div>
+  <div class="how"><div><b>1</b>Pick your function</div><div><b>2</b>Choose artist, date and time</div><div><b>3</b>Pay advance and relax</div></div>`;
+}
+
+/* ---------- SEARCH ---------- */
+const PQ=[['Up to ₹3,000',0,3000],['₹3,000 – ₹5,000',3000,5000],['₹5,000 – ₹10,000',5000,10000],['Above ₹10,000',10000,1e9]];
+const inrn=n=>'₹'+Number(n).toLocaleString('en-IN');
+const priceTxt=f=>(f.pr||[]).slice().sort((x,y)=>x-y).map(i=>PQ[i][0]).join(', ');
+const cityOf=p=>p.area.split(',').pop().trim();
+const artistCities=()=>[...new Set(pros.map(cityOf))].sort();
+const startPrice=p=>Math.min(...p.pk.map(k=>k.p));
+const shortDate=d=>new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const activeF=()=>(S.f.city?1:0)+((S.f.pr.length)?1:0)+(S.f.date?1:0);
+function proCard(p){
+  return `<div class="card" data-act="openPro" data-id="${p.id}" style="cursor:pointer"><div class="row">${av(p)}<div class="grow"><div class="name">${esc(p.name)}<span class="tick">✓</span></div><div class="meta">${esc(p.area)} · ${p.yrs} yrs</div><div class="meta">${p.svc.join(' · ')}</div></div></div>
+  <div class="meta" style="margin-top:8px">Functions: ${p.fn.join(', ')}</div>
+  ${S.f.date?`<div class="avl">✓ Available on ${shortDate(S.f.date)}</div>`:''}
+  <div class="row" style="margin-top:8px;justify-content:space-between"><span class="meta"><span class="star">★</span> <b style="color:var(--ink)">${p.rating}</b> (${p.rev})</span><span class="price">from ${inr(startPrice(p))}</span></div></div>`;
+}
+function matchL(q,f){
+  q=(q||'').trim().toLowerCase();const c=(f.city||'').trim().toLowerCase();
+  return pros.filter(p=>(S.fn==='All functions'||p.fn.includes(S.fn))
+    &&(!q||(p.name+' '+p.area+' '+p.svc.join(' ')).toLowerCase().includes(q))
+    &&(!c||cityOf(p).toLowerCase().includes(c))
+    &&(!f.pr.length||f.pr.some(i=>startPrice(p)>=PQ[i][1]&&startPrice(p)<=PQ[i][2]))
+    &&(!f.date||dateState(p,f.date)==='free'));
+}
+function sbLabel(){const d=S.sd,n=matchL(d.q,d).length;return n?`Show ${n} artist${n===1?'':'s'}`:'No artists found'}
+function sbUpd(){const b=$('sapplyb');if(b)b.textContent=sbLabel()}
+function proList(){
+  const l=matchL(S.q,S.f);
+  const head=`<div class="rc">${l.length} artist${l.length===1?'':'s'} found</div>`;
+  if(!l.length)return head+`<div class="empty">No artists match these filters.${activeF()?'<br><button class="btn ghost sm" style="margin-top:14px" data-act="clearf" data-v="all">Clear filters</button>':'<br>Try another function or search.'}</div>`;
+  return head+l.map(proCard).join('');
+}
+function boxTxt(){const f=S.f,t=[];if(S.q.trim())t.push(S.q.trim());if(f.city)t.push(f.city);if(f.date)t.push(shortDate(f.date));const p=priceTxt(f);if(p)t.push(p);return t.join(' · ')}
+function filterBar(){
+  const f=S.f;if(!activeF()&&!S.q.trim())return '';
+  let h='<div class="fbar">';
+  if(S.q.trim())h+=`<button class="fchip" data-act="clearf" data-v="q">“${esc(S.q.trim())}” ✕</button>`;
+  if(f.city)h+=`<button class="fchip" data-act="clearf" data-v="city">${esc(f.city)} ✕</button>`;
+  if(f.date)h+=`<button class="fchip" data-act="clearf" data-v="date">${shortDate(f.date)} ✕</button>`;
+  if(priceTxt(f))h+=`<button class="fchip" data-act="clearf" data-v="price">${esc(priceTxt(f))} ✕</button>`;
+  return h+`<button class="flink" data-act="clearf" data-v="all">Clear all</button></div>`;
+}
+function sheetHTML(){
+  const d=S.sd;
+  return `<div class="sov" data-act="sclose" data-bg="1"><div class="sheet" role="dialog" aria-label="Search artists"><div class="sgrab"></div>
+  <div class="shead"><b>Search artists</b><button data-act="sclose" aria-label="Close">✕</button></div>
+  <div class="ff"><label>Name or service <i>(optional)</i></label><input type="text" id="sq" placeholder="e.g. Priya, beard, mehndi" value="${esc(d.q)}"></div>
+  <div class="ff"><label>City</label><div class="cityw"><input type="text" id="sc" autocomplete="off" placeholder="Search city e.g. Chennai" value="${esc(d.city)}"><div id="scs" class="sugs scs" style="display:none"></div></div></div>
+  <div class="ff"><label>Date</label><input type="date" id="sdate" min="${iso(TODAY)}" value="${esc(d.date)}"></div>
+  <div class="ff"><label>Price range <i>(optional – select one or more)</i></label>
+  <div class="pq">${PQ.map((x,i)=>`<button data-act="sprice" data-i="${i}" class="${d.pr.includes(i)?'on':''}"><u>${d.pr.includes(i)?'✓':''}</u>${x[0]}</button>`).join('')}</div></div>
+  <div class="sact"><button class="btn ghost" data-act="sreset">Reset</button><button class="btn" id="sapplyb" data-act="sapply">${sbLabel()}</button></div></div></div>`;
+}
+function citySugs(v){
+  const l=v.trim()?citySuggest(v):CITIES.slice().sort((x,y)=>x.c.localeCompare(y.c));
+  if(!l.length)return '<div class="sug" style="color:#777">No city found</div>';
+  return l.map(x=>`<button type="button" class="sug" data-act="spick" data-v="${esc(x.c)}"><b>${esc(x.c)}</b><span>${esc(x.s)}</span></button>`).join('');
+}
+function openSheet(){S.sd={q:S.q,city:S.f.city,date:S.f.date,pr:S.f.pr.slice()};closeSheet();const ph=document.querySelector('.phone');ph.insertAdjacentHTML('beforeend',sheetHTML())}
+function closeSheet(){const o=document.querySelector('.sov');if(o)o.remove()}
+function search(){
+  return `<div class="pad" style="padding-bottom:0"><h1>Search artists</h1><p class="sub">Groom stylists, bridal and function makeup artists</p>
+   <div style="margin-top:14px"><button class="sbtn" id="sbox" data-act="sopen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>${boxTxt()?`<span>${esc(boxTxt())}</span>`:'<span class="ph">Search by city, date or price</span>'}</button></div></div>
+   <div id="fwrap">${filterBar()}</div>
+   <div class="chips">${['All functions',...FN].map(f=>`<button class="chip ${S.fn===f?'on':''}" data-act="fnfilter" data-v="${f}">${f}</button>`).join('')}</div>
+   <div id="list">${proList()}</div><div style="height:12px"></div>`;
+}
+
+/* ---------- ARTIST PAGE + BOOKING ---------- */
+function proPage(){
+  const p=proOf(S.proId);
+  return `<button class="back" data-act="back">‹ Back</button>
+  <div class="hero" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})"></div><div class="heroav">${av(p,'lg')}</div>
+  <div class="pad" style="padding-top:10px"><h2>${esc(p.name)}<span class="tick" style="width:18px;height:18px;font-size:12px">✓</span></h2><div class="meta">${esc(p.area)} · Travels to your venue</div><p class="rev" style="margin-top:10px">${esc(p.bio)}</p></div>
+  <div class="stats"><div><b>${p.rating}★</b><small>${p.rev} reviews</small></div><div><b>${p.jobs}</b><small>functions</small></div><div><b>${p.yrs}</b><small>years</small></div></div>
+  <div class="sec">Packages</div>
+  ${p.pk.map(k=>`<div class="card" style="margin-bottom:10px"><div class="row"><div class="grow"><div class="name">${esc(k.n)}</div><div class="meta">${esc(k.d)}</div></div><div class="price">${inr(k.p)}</div></div></div>`).join('')}
+  <div class="sec" style="margin-top:6px">Portfolio <span style="text-transform:none;letter-spacing:0;font-weight:500">(sample tiles; artists upload real photos)</span></div>
+  <div class="grid3">${p.fn.slice(0,6).map((t,i)=>`<div class="tile" style="background:linear-gradient(${40+i*50}deg,${p.c[i%2]},${p.c[(i+1)%2]}99)">${t}</div>`).join('')}</div>
+  <div class="sec" style="margin-top:16px">Reviews</div>
+  <div class="card">${p.reviews.map(r=>`<div class="rev"><b>${esc(r[0])}</b> <span class="star">★★★★★</span><br>${esc(r[1])}</div>`).join('')}</div>
+  <div class="stick"><button class="btn" data-act="startBook">Continue</button></div>`;
+}
+function wizard(){
+  const p=proOf(S.proId),d=S.draft,st=S.step;
+  const head=`<button class="back" data-act="stepback">‹ Back</button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h2>${['','Choose your look','Date, time & place','Review & pay advance'][st]}</h2><p class="sub">with ${esc(p.name)}</p></div><div class="steps">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  if(st===1)return head+`<div class="sec">Packages <span style="text-transform:none;letter-spacing:0;font-weight:500">(select one or more)</span></div>`+p.pk.map(k=>`<div class="pkg ${d.pkgs.includes(k.id)?'on':''}" data-act="pickpkg" data-id="${k.id}"><div class="check"></div><div class="grow"><div class="name">${esc(k.n)}</div><div class="meta">${esc(k.d)}</div></div><div class="price">${inr(k.p)}</div></div>`).join('')
+    +(d.fnLocked?`<div class="card" style="margin-top:6px"><div class="meta">Function</div><div class="name">${esc(d.fn)}</div></div>`
+      :`<div class="sec" style="margin-top:8px">Which function?</div><div class="chips" style="flex-wrap:wrap;overflow:visible">${p.fn.map(e=>`<button class="chip ${d.fn===e?'on':''}" data-act="pickfn" data-v="${e}">${e}</button>`).join('')}</div>`)
+    +`<div class="stick">${d.pkgs.length?`<div class="sum" style="padding:0 4px 8px"><span>${d.pkgs.length} package${d.pkgs.length>1?'s':''} selected</span><b>${inr(p.pk.filter(k=>d.pkgs.includes(k.id)).reduce((t,k)=>t+k.p,0))}</b></div>`:''}<button class="btn" data-act="next" ${d.pkgs.length&&d.fn?'':'disabled'}>Continue</button></div>`;
+  if(st===2)return head+calendar(p)
+    +`<div class="sec">Start time</div><div class="slots">${SLOTS.map(s=>`<button class="slot ${d.slot===s?'on':''}" data-act="pickslot" data-v="${s}">${s}</button>`).join('')}</div>
+    <div class="sec">Where?</div><div class="two"><button class="slot ${d.place==='At my venue'?'on':''}" data-act="pickplace" data-v="At my venue">Artist comes to me</button><button class="slot ${d.place==='Studio'?'on':''}" data-act="pickplace" data-v="Studio">I go to the studio</button></div>
+    ${d.place==='At my venue'?`<div style="padding:0 16px 12px"><textarea id="addr" placeholder="Venue or home address">${esc(d.address||'')}</textarea></div>`:''}
+    <div style="padding:0 16px 8px"><textarea id="notes" placeholder="Anything the artist should know? (dress colour, look reference…)">${esc(d.notes||'')}</textarea></div>
+    <div class="stick"><button class="btn" data-act="next" ${d.date&&d.slot&&d.place?'':'disabled'}>Continue</button></div>`;
+  const ks=p.pk.filter(x=>d.pkgs.includes(x.id)),travel=d.place==='At my venue'?TRAVEL:0,tot=ks.reduce((t,k)=>t+k.p,0)+travel,adv=Math.round(tot*ADVANCE);
+  return head+`<div class="card">${ks.map(k=>`<div class="sum"><span>${esc(k.n)}</span><b>${inr(k.p)}</b></div>`).join('')}${travel?`<div class="sum"><span>Travel to venue</span><b>${inr(travel)}</b></div>`:''}<div class="sum t"><span>Total</span><span>${inr(tot)}</span></div></div>
+   <div class="card"><div class="meta">Function</div><div class="name">${esc(d.fn)}</div><div class="meta" style="margin-top:8px">When</div><div class="name">${nice(d.date)} · ${d.slot}</div><div class="meta" style="margin-top:8px">Where</div><div class="name">${d.place==='Studio'?'At the artist’s studio':esc(d.address||'Venue address to be shared')}</div></div>
+   <div class="note">Pay a ${Math.round(ADVANCE*100)}% advance (<b>${inr(adv)}</b>) now to send your request. The balance is paid to the artist after the function. <b>Demo only: no real payment is taken.</b></div>
+   <div class="stick"><button class="btn" data-act="confirm">Pay ${inr(adv)} &amp; send request</button></div>`;
+}
+function done(){const b=S.last,p=proOf(b.proId);return `<div class="done"><div class="ring">✓</div><h2>Request sent!</h2><p class="sub" style="margin:10px 0 22px">${esc(p.name)} will confirm your ${esc(b.fn)} on <b>${nice(b.date)}</b>.</p><button class="btn" data-act="gobookings">View my bookings</button></div>`}
+
+/* ---------- MY BOOKINGS ---------- */
+function myBookings(){
+  const all=mine().sort((a,b)=>a.date<b.date?-1:1),l=all.filter(b=>S.bf==='All'||b.status===S.bf);
+  return `<div class="pad" style="padding-bottom:0"><h1>My bookings</h1><p class="sub">${all.length} booking${all.length===1?'':'s'}</p></div>
+  <div class="chips">${['All','Pending','Confirmed','Cancelled'].map(f=>`<button class="chip ${S.bf===f?'on':''}" data-act="bfilter" data-v="${f}">${f}</button>`).join('')}</div>`+
+  (l.length?l.map(b=>{const p=proOf(b.proId);return `<div class="card"><div class="row">${av(p)}<div class="grow"><div class="name">${esc(p.name)}</div><div class="meta">${esc(pkgsOf(b).map(k=>k.n).join(' + '))}</div></div></div>
+   <div style="margin:8px 0">${badge(b.status)}</div>
+   <div class="meta">${esc(b.fn)} · <b style="color:var(--ink)">${nice(b.date)}</b> · ${b.slot}</div>
+   <div class="meta">${b.place==='Studio'?'At the artist’s studio':'📍 '+esc(b.address||'Venue to be shared')}</div>
+   <div class="row" style="margin-top:10px;justify-content:space-between"><span class="price">${inr(total(b))}</span>
+   ${b.status==='Pending'?`<span class="row" style="gap:6px"><button class="btn bad sm" data-act="cancel" data-id="${b.id}">Cancel</button><button class="btn ghost sm" data-act="simreply" data-id="${b.id}">Demo: artist accepts</button></span>`:''}</div><div class="hl"><button data-act="bhelp" data-id="${b.id}">Need help with this booking ›</button></div></div>`}).join('')
+  :`<div class="empty">${all.length?'No bookings in this filter.':'No bookings yet.<br>Pick a function on Home to get started.'}</div>`);
+}
+
+/* ---------- PROFILE ---------- */
+const composeAddr=()=>{const P=S.profile;return [P.a1,P.a2,P.a3].map(x=>(x||'').trim()).filter(Boolean).join(', ')+(P.city?(P.a1||P.a2||P.a3?', ':'')+P.city+(P.pin?' - '+P.pin:''):'')};
+let pinTok=0;
+async function getJ(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function lookPin(pin){
+  const t=++pinTok,P=S.profile;S.pinbad=false;S.pinmsg={ok:true,t:'Checking pincode…'};setPinUI();
+  let city='',state='',reached=false;
+  try{const j=await getJ('https://api.postalpincode.in/pincode/'+pin);reached=true;const d=j&&j[0];
+    if(d&&d.Status==='Success'&&d.PostOffice&&d.PostOffice.length){const o=d.PostOffice[0];city=o.District||o.Block||o.Name;state=o.State||''}}catch(e){}
+  if(!city){try{const j=await getJ('https://api.zippopotam.us/IN/'+pin);reached=true;const o=j&&j.places&&j.places[0];if(o){city=o['place name']||'';state=o.state||''}}catch(e){}}
+  if(t!==pinTok)return;
+  if(city){P.city=city;P.state=state;S.pinmsg={ok:true,t:'✓ '+city+(state?', '+state:'')};const c=$('pc');if(c)c.value=city;const g=$('csug');if(g)g.innerHTML=''}
+  else if(reached)S.pinmsg={ok:true,t:'Could not match this pincode to a city. Please check it and pick your city below.'};
+  else S.pinmsg={ok:true,t:'Pincode noted. Could not look up the city right now, so please pick your city below.'};
+  P.address=composeAddr();setPinUI();
+}
+function setPinUI(){const h=$('pinhint');if(h&&S.pinmsg){h.textContent=S.pinmsg.t;h.className='phint'+(S.pinmsg.ok?'':' bad')}const i=$('ppin');if(i)i.classList.toggle('bad',!!S.pinbad)}
+function profile(){
+  const P=S.profile,all=mine();
+  return `<div class="pad" style="text-align:center"><div class="av" style="width:84px;height:84px;font-size:32px;margin:0 auto 10px;background:linear-gradient(135deg,#D6336C,#FAA2C1)">${esc(P.name.split(' ').map(w=>w[0]).slice(0,2).join('')||'?')}</div><h2>${esc(P.name||'Your name')}</h2><div class="meta">${esc(P.city)}</div></div>
+  <div class="stats"><div><b>${all.length}</b><small>Bookings</small></div><div><b>${all.filter(b=>b.status==='Confirmed').length}</b><small>Confirmed</small></div><div><b>${all.filter(b=>b.status==='Pending').length}</b><small>Pending</small></div></div>
+  <div class="sec">Your details</div>
+  <div class="field"><label>Full name</label><input type="text" id="pn" value="${esc(P.name)}"></div>
+  <div class="field"><label>Country</label><select id="cc">${COUNTRIES.map(c=>`<option value="${c.iso}" ${P.cc===c.iso?'selected':''}>${flag(c.iso)}  ${esc(c.name)} (+${c.dial})</option>`).join('')}</select>
+    <label style="margin-top:12px">Mobile number</label>
+    <div class="phrow" style="margin-top:0"><div class="pfx" id="pfx">+${ccOf(P.cc).dial}</div><input type="text" id="pp" inputmode="numeric" autocomplete="tel-national" maxlength="${phoneRule(P).max}" placeholder="${ccOf(P.cc).iso==='IN'?'10-digit number':'Mobile number'}" value="${esc(P.phone)}" class="${S.perr?'bad':''}"></div>
+    <div class="phint ${phoneMsg(P).ok&&!S.perr?'':'bad'}" id="phint">${esc(S.perr||phoneMsg(P).t)}</div></div>
+  <div class="field"><label>Pincode <span class="req">*</span></label><input type="text" id="ppin" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode" value="${esc(P.pin||'')}" class="${S.pinbad?'bad':''}"><div class="phint ${S.pinmsg&&!S.pinmsg.ok?'bad':''}" id="pinhint">${esc(S.pinmsg?S.pinmsg.t:'Enter your 6-digit pincode to fill city and state')}</div></div>
+  <div class="field"><label>City</label><div class="cityw"><input type="text" id="pc" autocomplete="off" placeholder="Start typing your city (e.g. Chennai)" value="${esc(P.city)}"><div class="sugs" id="csug"></div></div></div>
+  <div class="field"><label>Address <span class="req">*</span></label>
+    ${[['a1','House / Flat / Building No.','Flat, house no., building, apartment'],['a2','Road / Street / Area / Colony','Area, street, sector, village'],['a3','Landmark','E.g. near temple, opposite bus stand']].map(x=>`<div class="al"><div class="alab">${x[1]} <span class="req">*</span></div><input type="text" id="p${x[0]}" autocomplete="off" placeholder="${x[2]}" value="${esc(P[x[0]]||'')}" class="${(S.aerr||[]).includes(x[0])?'bad':''}"><div class="aerr" id="e${x[0]}">${(S.aerr||[]).includes(x[0])?'Please enter '+x[1].toLowerCase():''}</div></div>`).join('')}</div>
+  <div style="padding:0 16px 14px"><button class="btn" data-act="saveprofile">Save details</button></div>
+  <div class="menu"><button data-act="opennotes">Notifications <span>${unreadCount()?`<b class="nbadge">${unreadCount()}</b>`:''}›</span></button><button data-act="soon">Payment methods <span>›</span></button><button data-act="openhelp">Help &amp; support <span>›</span></button><button data-act="soon" style="color:var(--bad)">Log out</button></div><div style="height:10px"></div>`;
+}
+
+/* ---------- render ---------- */
+function render(keep){
+  const sc=$('screen'),top=keep?sc.scrollTop:0,flow=!!S.view;
+  $('tabs').style.display=flow?'none':'flex';
+  $('tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t[0]]}</svg>${t[1]}</button>`).join('');
+  const h=S.view==='pro'?proPage():S.view==='book'?wizard():S.view==='done'?done():S.view==='notes'?notesPage():S.view==='help'?helpPage():S.view==='chat'?chatPage():({home,search,bookings:myBookings,profile})[S.tab]();
+  const hh=(!S.view&&S.tab!=='home')?'<button class="back" data-act="gohome">‹ Back</button>'+h:h;
+  sc.style.scrollBehavior='auto';sc.innerHTML=hh;sc.scrollTop=top;sc.style.scrollBehavior='';
+}
+const snap=()=>({tab:S.tab,view:S.view,proId:S.proId,step:S.step,sc:$('screen').scrollTop});
+const push=()=>S.hist.push(snap());
+function goBack(){const h=S.hist.pop();if(h)Object.assign(S,h);else{S.tab='home';S.view=null;S.step=1}render();const el=$('screen');el.style.scrollBehavior='auto';el.scrollTop=(h&&h.sc)||0;el.style.scrollBehavior=''}
+const ACT={
+  gohome(){goBack()},
+  tab(el){const v=el.dataset.v;if(v==='home')S.hist=[];else if(v!==S.tab)push();S.tab=v;S.view=null;render()},
+  gosearch(){push();S.fn='All functions';S.tab='search';S.view=null;render()},
+  fnpick(el){push();S.fn=el.dataset.v;S.tab='search';S.view=null;render()},
+  fnfilter(el){S.fn=el.dataset.v;render(true)},
+  bfilter(el){S.bf=el.dataset.v;render(true)},
+  openPro(el){push();S.proId=+el.dataset.id;S.view='pro';render()},
+  back(){goBack()},
+  startBook(){push();S.view='book';S.step=1;const p=proOf(S.proId);S.draft={pkgs:[],fn:p.fn.includes(S.fn)?S.fn:null,fnLocked:p.fn.includes(S.fn),address:S.profile.address};S.cal={y:TODAY.getFullYear(),m:TODAY.getMonth()};render()},
+  stepback(){goBack()},
+  next(){push();S.step++;render()},
+  pickpkg(el){const id=el.dataset.id,a=S.draft.pkgs,i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);render(true)},
+  pickfn(el){S.draft.fn=el.dataset.v;render(true)},
+  pickdate(el){S.draft.date=el.dataset.d;render(true)},
+  pickslot(el){S.draft.slot=el.dataset.v;render(true)},
+  pickplace(el){S.draft.place=el.dataset.v;render(true)},
+  calprev(){const n=new Date(S.cal.y,S.cal.m-1,1);if(n<new Date(TODAY.getFullYear(),TODAY.getMonth(),1))return;S.cal={y:n.getFullYear(),m:n.getMonth()};render(true)},
+  calnext(){const n=new Date(S.cal.y,S.cal.m+1,1);S.cal={y:n.getFullYear(),m:n.getMonth()};render(true)},
+  confirm(){const d=S.draft;bookings.push({id:++bid,proId:S.proId,pkgIds:d.pkgs.slice(),client:S.profile.name,fn:d.fn,date:d.date,slot:d.slot,place:d.place,address:d.address||'',notes:d.notes||'',status:'Pending'});S.last=bookings[bookings.length-1];addNote('sent','Request sent',`${proOf(S.proId).name} will confirm your ${d.fn} on ${nice(d.date)}.`,S.last.id);S.view='done';render()},
+  gobookings(){S.hist=[{tab:'home',view:null,proId:null,step:1}];S.view=null;S.tab='bookings';S.bf='All';render()},
+  cancel(el){cancelBooking(+el.dataset.id);toast('Booking cancelled');render(true)},
+  simreply(el){const b=bookings.find(x=>x.id==el.dataset.id);b.status='Confirmed';addNote('ok','Booking confirmed',`${proOf(b.proId).name} confirmed your ${b.fn} on ${nice(b.date)} at ${b.slot}.`,b.id);toast(proOf(b.proId).name+' confirmed your booking!');render(true)},
+  saveprofile(){
+    const P=S.profile,r=phoneRule(P),m=phoneMsg(P);
+    if(!/^[1-9]\d{5}$/.test(P.pin||'')||S.pinbad){S.pinbad=true;S.pinmsg={ok:false,t:S.pinmsg&&!S.pinmsg.ok&&S.pinmsg.t.startsWith('Pincode not')?S.pinmsg.t:'Enter a valid 6-digit pincode'};toast(S.pinmsg.t);render(true);const f=$('ppin');if(f)f.scrollIntoView({block:'center'});return}
+    S.aerr=['a1','a2','a3'].filter(k=>!(P[k]||'').trim());
+    if(S.aerr.length){toast('Please fill all 3 address lines');render(true);const f=$('p'+S.aerr[0]);if(f)f.scrollIntoView({block:'center'});return}
+    if(P.phone&&(!m.ok||P.phone.length<r.min)){S.perr=ccOf(P.cc).iso==='IN'&&P.phone.length<10&&/^[6-9]/.test(P.phone)?'Enter all 10 digits of your mobile number':(m.ok?'Enter a valid mobile number':m.t);toast(S.perr);render(true);return}
+    S.perr='';toast('Details saved');render(true)},
+  pickcity(el){S.profile.city=el.dataset.v;S.profile.address=composeAddr();const i=$('pc');if(i)i.value=el.dataset.v;const g=$('csug');if(g)g.innerHTML=''},
+  opennotes(){push();S.view='notes';render()},
+  markall(){S.notes.forEach(n=>n.read=true);render(true)},
+  clearnotes(){S.notes=[];render(true)},
+  opennote(el){const n=S.notes.find(x=>x.id==el.dataset.id);if(!n)return;n.read=true;
+    if(n.bid&&bookings.some(b=>b.id===n.bid)){push();S.view=null;S.tab='bookings';S.bf='All';render()}else render(true)},
+  openhelp(){push();S.help.bid=(recentB()[0]||{}).id||null;S.view='help';render()},
+  bhelp(el){push();S.help.bid=+el.dataset.id;S.view='help';render()},
+  helpb(el){S.help.bid=+el.dataset.id||null;render(true)},
+  opencat(el){startChat(el.dataset.v)},
+  startchat(){startChat()},
+  qr(el){const C=S.chat,m=C.msgs[C.msgs.length-1];if(!m||!m.opts)return;const o=m.opts[+el.dataset.i];if(!o)return;m.opts=null;C.msgs.push({from:'me',text:o.l});chatUpdate();run(o.k,o.a)},
+  sopen(){openSheet()},
+  sclose(el,e){if(el.dataset.bg&&e&&e.target!==el)return;closeSheet()},
+  spick(el){$('sc').value=el.dataset.v;S.sd.city=el.dataset.v;const g=$('scs');g.style.display='none';sbUpd()},
+  sprice(el){const i=+el.dataset.i,d=S.sd,k=d.pr.indexOf(i);if(k>=0)d.pr.splice(k,1);else d.pr.push(i);const bt=el;bt.classList.toggle('on',k<0);bt.querySelector('u').textContent=k<0?'✓':'';sbUpd()},
+  sreset(){S.sd={q:'',city:'',date:'',pr:[]};closeSheet();document.querySelector('.phone').insertAdjacentHTML('beforeend',sheetHTML())},
+  sapply(){const d=S.sd;S.q=d.q;S.f={city:d.city.trim(),pr:d.pr.slice(),date:d.date};closeSheet();render(true)},
+  clearf(el){const v=el.dataset.v;if(v==='all'||v==='q')S.q='';if(v==='all'||v==='city')S.f.city='';if(v==='all'||v==='price')S.f.pr=[];if(v==='all'||v==='date')S.f.date='';render(true)},
+  soon(){toast('Coming soon in the full app')}
+};
+document.addEventListener('submit',e=>{if(e.target.id!=='chatform')return;e.preventDefault();const i=$('chatinp'),t=i.value.trim();if(!t)return;i.value='';sendText(t);i.focus()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(f)f(el,e)});
+document.addEventListener('input',e=>{
+  const id=e.target.id,v=e.target.value;
+  if(id==='sq'){S.sd.q=v;sbUpd()}
+  else if(id==='sc'){S.sd.city=v;const g=$('scs');g.innerHTML=citySugs(v);g.style.display='block';sbUpd()}
+  else if(id==='addr')S.draft.address=v;else if(id==='notes')S.draft.notes=v;
+  else if(id==='pn'){const old=S.profile.name;S.profile.name=v;bookings.forEach(b=>{if(b.client===old)b.client=v})}
+  else if(id==='pp'){const r=phoneRule(S.profile);const d=v.replace(/\D/g,'').slice(0,r.max);if(d!==v)e.target.value=d;S.profile.phone=d;S.perr='';const m=phoneMsg(S.profile);const h=$('phint');if(h){h.textContent=m.t;h.className='phint'+(m.ok?'':' bad')}e.target.classList.remove('bad')}
+  else if(id==='pc'){S.profile.city=v;S.profile.address=composeAddr();const g=$('csug');if(g)g.innerHTML=citySugHTML(v)}
+  else if(id==='ppin'){const d=v.replace(/\D/g,'').slice(0,6);if(d!==v)e.target.value=d;S.profile.pin=d;S.pinbad=false;pinTok++;
+    if(d.length===6){if(d[0]==='0'){S.pinbad=true;S.pinmsg={ok:false,t:'Enter a valid 6-digit pincode'};setPinUI()}else lookPin(d)}
+    else{S.pinmsg={ok:d.length===0,t:d.length?d.length+' of 6 digits':'Enter your 6-digit pincode to fill city and state'};if(d.length)S.pinmsg.ok=true;setPinUI()}
+    S.profile.address=composeAddr()}
+  else if(id==='pa1'||id==='pa2'||id==='pa3'){const k=id.slice(1);S.profile[k]=v;S.profile.address=composeAddr();if(S.aerr&&S.aerr.includes(k)&&v.trim()){S.aerr=S.aerr.filter(x=>x!==k);e.target.classList.remove('bad');const m=$('e'+k);if(m)m.textContent=''}}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='sdate'){S.sd.date=e.target.value;sbUpd();return}if(e.target.id==='cc'){S.profile.cc=e.target.value;S.perr='';S.profile.phone=S.profile.phone.slice(0,phoneRule(S.profile).max);render(true)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.cityw')){const g=$('csug');if(g)g.innerHTML='';const h=$('scs');if(h)h.style.display='none'}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.sheet')){e.preventDefault();ACT.sapply()}});
+document.addEventListener('focusin',e=>{if(e.target.id==='sc'){const g=$('scs');g.innerHTML=citySugs(e.target.value);g.style.display='block'}});
+document.addEventListener('focusin',e=>{if(e.target.id==='pc'){const g=$('csug');if(g&&e.target.value&&!CITIES.some(x=>x.c===e.target.value))g.innerHTML=citySugHTML(e.target.value)}});
+/* ---- native app extras: save data on the phone + Android back button ---- */
+(function(){try{const d=JSON.parse(localStorage.getItem('glowly')||'null');
+  if(d&&Array.isArray(d.bookings)){bookings.splice(0,bookings.length,...d.bookings);Object.assign(S.profile,d.profile||{});bid=d.bid||bid;if(Array.isArray(d.notes))S.notes=d.notes;nid=d.nid||nid;if(Array.isArray(d.tickets))S.tickets=d.tickets;tid=d.tid||tid}}catch(e){}})();
+const _render=render;
+render=function(keep){_render(keep);try{localStorage.setItem('glowly',JSON.stringify({bookings,profile:S.profile,bid,notes:S.notes,nid,tickets:S.tickets,tid}))}catch(e){}};
+try{
+  const Cap=window.Capacitor;
+  if(Cap&&Cap.registerPlugin){
+    const App=Cap.registerPlugin('App');
+    App.addListener('backButton',()=>{ if(document.querySelector('.sov')){closeSheet();return} if(S.view||S.tab!=='home')goBack(); else App.exitApp(); });
+  }
+}catch(e){}
+render();
+</script>
+</body>
+</html>
