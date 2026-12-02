@@ -1,0 +1,7 @@
+{
+  "appId": "com.glowly.app",
+  "appName": "Glowly",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "android": { "backgroundColor": "#ffffff" }
+}
