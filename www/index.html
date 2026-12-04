@@ -85,7 +85,7 @@ textarea{min-height:76px;resize:none}
 .tile{aspect-ratio:1;border-radius:12px;display:flex;align-items:flex-end;padding:7px;color:#fff;font:600 11px 'Poppins',sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .stick{position:sticky;bottom:0;background:linear-gradient(transparent,var(--cream) 30%);padding:18px 16px 14px}
 .steps{display:flex;gap:6px;padding:4px 16px 10px}
-.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)} .steps i.on{background:var(--maroon)}
+.steps i{flex:1;height:4px;border-radius:4px;background:#EFC6D6} .steps i.on{background:var(--maroon)}
 .cal{margin:0 16px 12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .calh button{border:0;background:var(--cream);width:32px;height:32px;border-radius:50%;font:700 16px 'Poppins',sans-serif;cursor:pointer;color:var(--maroon)}
@@ -437,9 +437,21 @@ h1,h2,h3,.sec,.brand,.shead b,.chathead b,.fhead h3,.name,.ft,.price,.btn,.tabs 
 .sqs{display:flex;align-items:center;gap:10px;margin:8px -14px 0;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}
 .sqb.on .sqs{border-top-color:var(--maroon);color:var(--maroon)}
 .sqb.on .check{background:var(--maroon);border-color:var(--maroon)}.sqb.on .check::after{opacity:1}
+.mq.big .sqb{width:min(calc(100vw - 64px),330px)}
 .mqd{display:flex;justify-content:center;gap:7px;padding:2px 0 16px}
 .mqd button{width:8px;height:8px;padding:0;border:0;border-radius:8px;background:#e6c9d4;transition:width .25s,background .25s}
 .mqd button.on{width:24px;background:var(--maroon)}
+.hgreet{padding-top:6px;padding-bottom:8px}
+.hh{font:500 22px 'Poppins',sans-serif;color:#111}
+.hs2{font-size:14px;color:var(--mute);margin-top:2px}
+.hbn{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:4px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hbn::-webkit-scrollbar{display:none}
+.hbi{flex:none;scroll-snap-align:start;width:calc(100vw - 56px);max-width:340px;height:180px;box-sizing:border-box;border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.hbi::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hbi::after{content:"";position:absolute;right:30px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hbt{font:500 24px/1.2 'Poppins',sans-serif;position:relative}
+.hbp{font-size:14px;opacity:.95;margin-top:6px;max-width:220px;position:relative}
+.hbb{margin-top:auto;border:0;border-radius:12px;background:#fff;color:#111;font:500 13px 'Poppins',sans-serif;padding:10px 18px;cursor:pointer;position:relative}
 </style>
 </head>
 <body>
@@ -993,8 +1005,13 @@ function miniCard(p){return `<div class="mini" data-act="openPro" data-id="${p.i
 function home(){
   const up=mine().filter(b=>(b.status==='Confirmed'||b.status==='Pending')&&b.date>=iso(TODAY)).sort((a,b)=>a.date<b.date?-1:1)[0];
   const first=S.profile.name.split(' ')[0];
-  return `<div class="pad" style="padding-bottom:10px"><h1>Hi ${esc(first)},<br>look sharp for every function</h1></div>
-  <div class="banner"><h2>Book a groom artist</h2><p>Trusted freelance stylists who come to your home or venue.</p><button class="btn" data-act="gosearch">Find an artist</button></div>
+  const BN=[['Groom styling','Trusted stylists who come to your home or venue.','Find an artist','Wedding','#D6336C','#F783AC'],
+   ['Bridal makeup','HD and airbrush looks that last all day.','See bridal artists','Wedding','#6741D9','#B197FC'],
+   ['Mehndi artists','Beautiful designs for every function.','Book mehndi','Engagement','#0B7285','#3BC9DB'],
+   ['Function looks','Puberty, college and photoshoot looks.','Explore looks','Photoshoot','#E8590C','#FFA94D']];
+  return `<div class="pad hgreet"><div class="hh">Hi ${esc(first)}</div><div class="hs2">Find the right artist for your function</div></div>
+  <div class="hbn" id="hb" data-k="home">${BN.map(b=>`<div class="hbi" style="background:linear-gradient(135deg,${b[4]},${b[5]})"><div class="hbt">${b[0]}</div><div class="hbp">${b[1]}</div><button type="button" class="hbb" data-act="fnpick" data-v="${b[3]}">${b[2]}</button></div>`).join('')}</div>
+  <div class="mqd" id="hbd">${BN.map((b,i)=>`<button type="button" data-act="mqgo" data-i="${i}" data-c="hb" aria-label="Banner ${i+1}"></button>`).join('')}</div>
   ${up?`<div class="sec">Your next booking</div><div class="card" data-act="tab" data-v="bookings" style="cursor:pointer"><div class="row"><div class="grow"><div class="name">${esc(up.fn)} with ${esc(proOf(up.proId).name)}</div><div class="meta">${nice(up.date)} · ${up.slot}</div></div>${badge(up.status)}</div></div>`:''}
   <div class="fhead"><div><h3>Book for a function</h3></div><button data-act="gosearch">See all ›</button></div>
   <div class="fns">${FUNCS.map(f=>`<button class="fc" data-act="fnpick" data-v="${f[0]}"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${FICON[f[0]]}</svg></span><span class="ft">${f[0]}</span><span class="fd">${f[1]}</span><span class="fa">›</span></button>`).join('')}</div>
@@ -1076,6 +1093,8 @@ function search(){
 }
 
 /* ---------- ARTIST PAGE + BOOKING ---------- */
+const pkSlides=(p,sel,act,key,big)=>`<div class="mq${big?' big':''}" id="mq" data-k="${key}">${p.pk.map(k=>{const on=sel.includes(k.id),i=pkInfo(k);return `<div class="sqb ${on?'on':''}" data-act="${act}" data-id="${k.id}"><div class="sqh"><div class="sqn">${esc(k.n)}</div><div class="price">${inr(k.p)}</div></div><div class="sqd">${esc(k.d)}</div><div class="sqw">What we do</div><ul>${i.inc.slice(0,big?5:4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sqm">${IC_CLOCK} ${i.t}<span>Advance ${inr(Math.round(k.p*ADVANCE))}</span></div><div class="sqs"><span class="check"></span><span>${on?'Package selected':'Select package'}</span></div></div>`}).join('')}</div>
+  <div class="mqd" id="mqd">${p.pk.map((k,i)=>`<button type="button" data-act="mqgo" data-i="${i}" aria-label="Package ${i+1}"></button>`).join('')}</div>`;
 function proPage(){
   const p=proOf(S.proId);
   return `<button class="back" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1083,8 +1102,7 @@ function proPage(){
   <div class="pad" style="padding-top:10px"><h2>${esc(p.name)}<span class="tick" style="width:18px;height:18px;font-size:12px">✓</span></h2><div class="meta">${esc(p.area)} · Travels to your venue</div><p class="rev" style="margin-top:10px">${esc(p.bio)}</p></div>
   <div class="stats"><div><b>${p.rating?p.rating+'★':'New'}</b><small>${p.rev} reviews</small></div><div><b>${p.jobs}</b><small>functions</small></div><div><b>${p.yrs}</b><small>years</small></div></div>
   <div class="sec">Packages <span style="text-transform:none;letter-spacing:0">(tick to select one or more)</span></div>
-  <div class="mq" id="mq">${p.pk.map(k=>{const on=(S.psel[p.id]||[]).includes(k.id),i=pkInfo(k);return `<div class="sqb ${on?'on':''}" data-act="pselpkg" data-id="${k.id}"><div class="sqh"><div class="sqn">${esc(k.n)}</div><div class="price">${inr(k.p)}</div></div><div class="sqd">${esc(k.d)}</div><div class="sqw">What we do</div><ul>${i.inc.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sqm">${IC_CLOCK} ${i.t}<span>Advance ${inr(Math.round(k.p*ADVANCE))}</span></div><div class="sqs"><span class="check"></span><span>${on?'Package selected':'Select package'}</span></div></div>`}).join('')}</div>
-  <div class="mqd" id="mqd">${p.pk.map((k,i)=>`<button type="button" class="${i===0?'on':''}" data-act="mqgo" data-i="${i}" aria-label="Package ${i+1}"></button>`).join('')}</div>
+  ${pkSlides(p,S.psel[p.id]||[],'pselpkg','pro'+p.id,false)}
   <div class="sec" style="margin-top:6px">Portfolio <span style="text-transform:none;letter-spacing:0;font-weight:500">(sample tiles; artists upload real photos)</span></div>
   <div class="grid3">${p.fn.slice(0,6).map((t,i)=>`<div class="tile" style="background:linear-gradient(${40+i*50}deg,${p.c[i%2]},${p.c[(i+1)%2]}99)">${t}</div>`).join('')}</div>
   <div class="sec" style="margin-top:16px">Reviews</div>
@@ -1118,7 +1136,7 @@ const IC_CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;he
 function wizard(){
   const p=proOf(S.proId),d=S.draft,st=S.step;
   const head=`<button class="back" data-act="stepback" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pad" style="padding-top:2px;padding-bottom:6px"><h2>${['','Choose your look','Date, time & place','Review & pay advance'][st]}</h2><p class="sub">with ${esc(p.name)}</p></div><div class="steps">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
-  if(st===1)return head+`<div class="sec">Packages <span style="text-transform:none;letter-spacing:0;font-weight:500">(select one or more)</span></div>`+`<div class="pcs">`+p.pk.map(k=>pkCard(p,k,d)).join('')+`</div>`
+  if(st===1)return head+`<div class="sec">Packages <span style="text-transform:none;letter-spacing:0;font-weight:500">(select one or more)</span></div>`+pkSlides(p,d.pkgs,'pickpkg','bk'+p.id,true)
     +(d.fnLocked?`<div class="card" style="margin-top:6px"><div class="meta">Function</div><div class="name">${esc(d.fn)}</div></div>`
       :`<div class="sec" style="margin-top:8px">Which function?</div><div class="chips" style="flex-wrap:wrap;overflow:visible">${p.fn.map(e=>`<button class="chip ${d.fn===e?'on':''}" data-act="pickfn" data-v="${e}">${e}</button>`).join('')}</div>`)
     +`<div class="stick">${d.pkgs.length?`<div class="sum" style="padding:0 4px 8px"><span>${d.pkgs.length} package${d.pkgs.length>1?'s':''} selected</span><b>${inr(p.pk.filter(k=>d.pkgs.includes(k.id)).reduce((t,k)=>t+k.p,0))}</b></div>`:''}<button class="btn" data-act="next" ${d.pkgs.length&&d.fn?'':'disabled'}>Continue</button></div>`;
@@ -1301,9 +1319,9 @@ const ACT={
   stepback(){goBack()},
   next(){push();S.step++;render()},
   pkdet(el,e){e.stopPropagation();const key=S.proId+':'+el.dataset.id;S.pkopen=S.pkopen===key?null:key;render(true)},
-  mqgo(el){window.mqGo(+el.dataset.i)},
+  mqgo(el){window.mqGo(+el.dataset.i,el.dataset.c)},
   pselpkg(el){const id=el.dataset.id,a=S.psel[S.proId]=S.psel[S.proId]||[],i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);render(true)},
-  pickpkg(el){const id=el.dataset.id,a=S.draft.pkgs,i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);const o=document.querySelector('.pcs'),x=o?o.scrollLeft:0;render(true);const q=document.querySelector('.pcs');if(q)q.scrollLeft=x},
+  pickpkg(el){const id=el.dataset.id,a=S.draft.pkgs,i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);render(true)},
   pickfn(el){S.draft.fn=el.dataset.v;render(true)},
   pickdate(el){S.draft.date=el.dataset.d;render(true)},
   pickslot(el){S.draft.slot=el.dataset.v;render(true)},
@@ -1428,18 +1446,19 @@ try{
 }catch(e){}
 render();
 
-/* marquee for package boxes: slides one box at a time, dots follow */
-(function(){let idx=0,pause=0;const ok=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* marquee carousels: package boxes (#mq) and home banners (#hb); dots follow */
+(function(){let pause=0,nxt=Date.now()+3200;const M={},D={mq:'mqd',hb:'hbd'},ok=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const step=el=>{const c=el.children[0];return c?c.offsetWidth+12:0};
-const dots=i=>{const d=document.getElementById('mqd');if(!d)return;[].forEach.call(d.children,(b,k)=>b.classList.toggle('on',k===i))};
+const dots=(el,i)=>{const d=document.getElementById(D[el.id]);if(!d)return;[].forEach.call(d.children,(b,k)=>b.classList.toggle('on',k===i))};
 const hold=()=>{pause=Date.now()+5000};
-['touchstart','pointerdown','wheel','mousedown','touchend'].forEach(n=>document.addEventListener(n,e=>{if(e.target.closest&&e.target.closest('#mq'))hold()},{passive:true}));
-document.addEventListener('scroll',e=>{const el=e.target;if(!el||el.id!=='mq')return;const w=step(el);if(!w)return;idx=Math.max(0,Math.min(el.children.length-1,Math.round(el.scrollLeft/w)));dots(idx)},true);
-window.mqGo=i=>{const el=document.getElementById('mq');if(!el)return;hold();idx=i;el.scrollTo({left:i*step(el),behavior:'smooth'});dots(i)};
-setInterval(()=>{const el=document.getElementById('mq');if(!el){idx=0;return}
- if(el.dataset.i!=='1'){el.dataset.i='1';el.scrollLeft=idx*step(el);dots(idx)}
- if(!ok||Date.now()<pause||el.children.length<2)return;
- const n=idx+1>=el.children.length?0:idx+1;idx=n;el.scrollTo({left:n*step(el),behavior:'smooth'});dots(n)},3200);
+const cur=el=>M[el.dataset.k]||0;
+['touchstart','pointerdown','wheel','mousedown','touchend'].forEach(n=>document.addEventListener(n,e=>{if(e.target.closest&&e.target.closest('#mq,#hb'))hold()},{passive:true}));
+document.addEventListener('scroll',e=>{const el=e.target;if(!el||!D[el.id])return;const w=step(el);if(!w)return;const i=Math.max(0,Math.min(el.children.length-1,Math.round(el.scrollLeft/w)));M[el.dataset.k]=i;dots(el,i)},true);
+window.mqGo=(i,id)=>{const el=document.getElementById(id||'mq');if(!el)return;hold();M[el.dataset.k]=i;el.scrollTo({left:i*step(el),behavior:'smooth'});dots(el,i)};
+setInterval(()=>{['mq','hb'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+ if(el.dataset.i!=='1'){el.dataset.i='1';el.style.scrollBehavior='auto';el.scrollLeft=cur(el)*step(el);el.style.scrollBehavior='';dots(el,cur(el));nxt=Date.now()+3200}
+ if(!ok||Date.now()<pause||Date.now()<nxt||el.children.length<2)return;nxt=Date.now()+3200;
+ const n=cur(el)+1>=el.children.length?0:cur(el)+1;M[el.dataset.k]=n;el.scrollTo({left:n*step(el),behavior:'smooth'});dots(el,n)})},120);
 })();
 </script>
 </body>
